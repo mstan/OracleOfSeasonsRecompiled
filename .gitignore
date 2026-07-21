@@ -1,0 +1,22 @@
+# Whitelist model: ignore everything, then explicitly track the source of truth.
+# This prevents ROMs, generated code, logs, saves, and scratch files from ever
+# being uploaded by accident.
+*
+
+!/.gitignore
+!/README.md
+!/oracle_of_seasons.toml
+!/dispatch_misses.toml
+!/scripts/
+!/scripts/build.ps1
+!/scripts/harvest.ps1
+!/scripts/verify_attract.ps1
+
+# Reference: intentionally excluded local artifacts.
+# roms/                  copyrighted ROM image; provide your own dump
+# generated/             recompiler output and CMake build tree
+# logs/                  frame dumps, screenshots, runtime logs
+# .coverage-run/         isolated verifier executable/save/log state
+# interp_fallbacks.log   runtime trace input to gbrecomp --harvest
+# *.exe *.obj *.o *.a    native build artifacts
+# imgui.ini keybinds.ini runtime UI state
