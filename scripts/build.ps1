@@ -1,36 +1,36 @@
-$ErrorActionPreference = "Stop"
-
-$projectRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
-$engineRoot = Resolve-Path (Join-Path $projectRoot "..\gb-recompiled")
-$recompiler = Join-Path $engineRoot "build\bin\gbrecomp.exe"
-$cmake = "C:\msys64\mingw64\bin\cmake.exe"
-$ninja = "C:\msys64\mingw64\bin\ninja.exe"
-$buildDir = Join-Path $projectRoot "generated\build_mingw"
-$cache = Join-Path $buildDir "CMakeCache.txt"
-
-if (!(Test-Path -LiteralPath $recompiler)) {
-    throw "Missing recompiler: $recompiler"
+param(
+    [string]$Recompiler = '',
+    [string]$BuildDirectory = '',
+    [int]$Jobs = 4,
+    [ValidateSet(0,1,2,3)][int]$OptimizationLevel = 3
+)
+$ErrorActionPreference = 'Stop'
+$projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$engineRoot = (Resolve-Path (Join-Path $projectRoot '../gb-recompiled')).Path
+$tool = 'C:/msys64/mingw64/bin'
+$oldPath = $env:PATH
+function Invoke-Native([string]$Program, [string[]]$Arguments) {
+    $savedPreference = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { & $Program @Arguments; $nativeExitCode = $LASTEXITCODE }
+    finally { $ErrorActionPreference = $savedPreference }
+    if ($nativeExitCode) { throw "Command failed ($nativeExitCode): $Program" }
 }
-
-Push-Location $projectRoot
 try {
-    & $recompiler --config oracle_of_seasons.toml
-    if ($LASTEXITCODE -ne 0) { throw "gbrecomp failed with exit code $LASTEXITCODE" }
-
-    if ((Test-Path -LiteralPath $cache) -and
-        (Select-String -LiteralPath $cache -SimpleMatch '$ninja' -Quiet)) {
-        Remove-Item -LiteralPath $cache -Force
+    $env:PATH = "$tool;$oldPath"
+    $compilerOptions = @('-G','Ninja',"-DCMAKE_C_COMPILER=$tool/gcc.exe","-DCMAKE_CXX_COMPILER=$tool/g++.exe","-DCMAKE_MAKE_PROGRAM=$tool/ninja.exe")
+    if (!$Recompiler) {
+        $engineBuild = Join-Path $engineRoot 'build'
+        Invoke-Native "$tool/cmake.exe" (@('-S',$engineRoot,'-B',$engineBuild)+$compilerOptions)
+        Invoke-Native "$tool/cmake.exe" @('--build',$engineBuild,'--target','gbrecomp','--parallel',"$Jobs")
+        $Recompiler = Join-Path $engineBuild 'bin/gbrecomp.exe'
     }
-
-    & $cmake -G Ninja -S generated -B $buildDir `
-        "-DCMAKE_C_COMPILER=C:/msys64/mingw64/bin/gcc.exe" `
-        "-DCMAKE_CXX_COMPILER=C:/msys64/mingw64/bin/g++.exe" `
-        "-DCMAKE_MAKE_PROGRAM=$ninja"
-    if ($LASTEXITCODE -ne 0) { throw "cmake configure failed with exit code $LASTEXITCODE" }
-
-    & $ninja -C $buildDir
-    if ($LASTEXITCODE -ne 0) { throw "ninja failed with exit code $LASTEXITCODE" }
-}
-finally {
-    Pop-Location
-}
+    $Recompiler = (Resolve-Path -LiteralPath $Recompiler).Path
+    if (!(Test-Path -LiteralPath (Join-Path $projectRoot 'reference/oracle_symbols.h'))) {
+        throw 'Run scripts/prepare_reference.py first to build and verify the pinned disassembly.'
+    }
+    if (!$BuildDirectory) { $BuildDirectory = Join-Path $projectRoot 'generated/build_mingw' }
+    Invoke-Native $Recompiler @('--config',(Join-Path $projectRoot 'oracle_of_seasons.toml'),'--jobs',"$Jobs")
+    Invoke-Native "$tool/cmake.exe" (@('-S',(Join-Path $projectRoot 'generated'),'-B',$BuildDirectory,"-DGBRECOMP_HOST_COMPILER=$Recompiler",'-DRECOMP_UI_ENABLE_MODS=ON',"-DGBRECOMP_GENERATED_OPT_LEVEL=$OptimizationLevel")+$compilerOptions)
+    Invoke-Native "$tool/cmake.exe" @('--build',$BuildDirectory,'--parallel',"$Jobs")
+} finally { $env:PATH = $oldPath }

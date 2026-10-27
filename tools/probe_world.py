@@ -1,0 +1,25 @@
+import argparse
+from pathlib import Path
+from oracle_qa import Session
+ap=argparse.ArgumentParser()
+for name in ['game','exe','out','state']:ap.add_argument('--'+name,type=Path,required=True)
+a=ap.parse_args()
+with Session(a.game,a.exe,a.out,strict=False) as s:
+    s.call('load_state',path=str(a.state))
+    s.call('oracle_world',reset=1)
+    s.advance(4)
+    s.shot('field')
+    print('oam',s.peek(0xcb00,160).hex(),s.peek(0xd000,64).hex(),flush=True)
+    s.call('oracle_world',native=1);s.advance(2);s.shot('native');s.call('oracle_world',native=0)
+    s.call('oracle_position',x=80,y=24)
+    s.press('U',80,8)
+    print(s.call('oracle_state'),s.call('oracle_world'),flush=True)
+    s.shot('north')
+    s.call('oracle_world',native=1);s.advance(2);s.shot('native-north');s.call('oracle_world',native=0)
+    s.press('S',8,120)
+    print('menu',s.call('oracle_state'),s.call('oracle_world'),flush=True)
+    s.shot('menu')
+    s.press('S',8,120)
+    print('closed',s.call('oracle_state'),s.call('oracle_world'),flush=True)
+    s.shot('closed')
+    s.call('save_state',path=str(s.out/'north.state'))

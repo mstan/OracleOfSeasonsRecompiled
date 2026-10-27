@@ -3293,6 +3293,26 @@ hits = 12
 
 [[miss]]
 bank = 0
+addr = 0x123E
+hits = 61244
+
+[[miss]]
+bank = 0
+addr = 0x1240
+hits = 4
+
+[[miss]]
+bank = 0
+addr = 0x1241
+hits = 2
+
+[[miss]]
+bank = 0
+addr = 0x1243
+hits = 9
+
+[[miss]]
+bank = 0
 addr = 0x1372
 hits = 1
 
@@ -3375,6 +3395,11 @@ hits = 1
 bank = 0
 addr = 0x1DFA
 hits = 1
+
+[[miss]]
+bank = 0
+addr = 0x1E04
+hits = 16080
 
 [[miss]]
 bank = 0
@@ -4468,6 +4493,51 @@ hits = 2
 
 [[miss]]
 bank = 0
+addr = 0x38E0
+hits = 81
+
+[[miss]]
+bank = 0
+addr = 0x38E3
+hits = 1
+
+[[miss]]
+bank = 0
+addr = 0x38F5
+hits = 81
+
+[[miss]]
+bank = 0
+addr = 0x3901
+hits = 81
+
+[[miss]]
+bank = 0
+addr = 0x393E
+hits = 786
+
+[[miss]]
+bank = 0
+addr = 0x394F
+hits = 786
+
+[[miss]]
+bank = 0
+addr = 0x395B
+hits = 786
+
+[[miss]]
+bank = 0
+addr = 0x3969
+hits = 392
+
+[[miss]]
+bank = 0
+addr = 0x396A
+hits = 4032
+
+[[miss]]
+bank = 0
 addr = 0x3AC6
 hits = 1
 
@@ -4910,6 +4980,11 @@ hits = 1
 bank = 1
 addr = 0x55E8
 hits = 2
+
+[[miss]]
+bank = 1
+addr = 0x55FC
+hits = 106
 
 [[miss]]
 bank = 1
@@ -6063,6 +6138,5141 @@ hits = 335
 
 [[miss]]
 bank = 4
+addr = 0x4000
+hits = 1104
+
+[[miss]]
+bank = 4
+addr = 0x4001
+hits = 27
+
+[[miss]]
+bank = 4
+addr = 0x4002
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x4004
+hits = 3322
+
+[[miss]]
+bank = 4
+addr = 0x4006
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4007
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x4008
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x400A
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x400B
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x400C
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x400E
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x400F
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4010
+hits = 97
+
+[[miss]]
+bank = 4
+addr = 0x4012
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x4013
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4014
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x4016
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x4017
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x4018
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x401A
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x401B
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x401C
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x401E
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x401F
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x4020
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x4022
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4023
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x4024
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x4025
+hits = 31
+
+[[miss]]
+bank = 4
+addr = 0x4026
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x4028
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x4029
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x402B
+hits = 24
+
+[[miss]]
+bank = 4
+addr = 0x402E
+hits = 1104
+
+[[miss]]
+bank = 4
+addr = 0x402F
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x4030
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x4032
+hits = 3326
+
+[[miss]]
+bank = 4
+addr = 0x4034
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4035
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x4036
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x4038
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x4039
+hits = 97
+
+[[miss]]
+bank = 4
+addr = 0x403A
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x403C
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x403D
+hits = 45
+
+[[miss]]
+bank = 4
+addr = 0x403E
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x4040
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4041
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4042
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4044
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x4045
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x4046
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x4048
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x4049
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x404A
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x404C
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x404D
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x404E
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4050
+hits = 101
+
+[[miss]]
+bank = 4
+addr = 0x4051
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4052
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x4053
+hits = 21
+
+[[miss]]
+bank = 4
+addr = 0x4054
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x4056
+hits = 11
+
+[[miss]]
+bank = 4
+addr = 0x4057
+hits = 1
+
+[[miss]]
+bank = 4
+addr = 0x4059
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x405C
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x405D
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x405E
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x4060
+hits = 3369
+
+[[miss]]
+bank = 4
+addr = 0x4062
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x4063
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x4064
+hits = 45
+
+[[miss]]
+bank = 4
+addr = 0x4066
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x4067
+hits = 83
+
+[[miss]]
+bank = 4
+addr = 0x4068
+hits = 97
+
+[[miss]]
+bank = 4
+addr = 0x406A
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x406B
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x406C
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x406E
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x406F
+hits = 30
+
+[[miss]]
+bank = 4
+addr = 0x4070
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4072
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x4073
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4074
+hits = 95
+
+[[miss]]
+bank = 4
+addr = 0x4076
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x4077
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x4078
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x407A
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x407B
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x407C
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x407E
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x407F
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x4080
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x4081
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x4082
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x4084
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x4085
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x4087
+hits = 20
+
+[[miss]]
+bank = 4
+addr = 0x408A
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x408B
+hits = 2
+
+[[miss]]
+bank = 4
+addr = 0x408C
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x408E
+hits = 3386
+
+[[miss]]
+bank = 4
+addr = 0x4090
+hits = 98
+
+[[miss]]
+bank = 4
+addr = 0x4091
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x4092
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x4094
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x4095
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4096
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4098
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4099
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x409A
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x409C
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x409D
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x409E
+hits = 83
+
+[[miss]]
+bank = 4
+addr = 0x40A0
+hits = 39
+
+[[miss]]
+bank = 4
+addr = 0x40A1
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x40A2
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x40A4
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x40A5
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x40A6
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x40A8
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x40A9
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x40AA
+hits = 94
+
+[[miss]]
+bank = 4
+addr = 0x40AC
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x40AD
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x40AE
+hits = 42
+
+[[miss]]
+bank = 4
+addr = 0x40AF
+hits = 19
+
+[[miss]]
+bank = 4
+addr = 0x40B0
+hits = 33
+
+[[miss]]
+bank = 4
+addr = 0x40B2
+hits = 15
+
+[[miss]]
+bank = 4
+addr = 0x40B3
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x40B5
+hits = 14
+
+[[miss]]
+bank = 4
+addr = 0x40B8
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x40B9
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x40BA
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x40BC
+hits = 3380
+
+[[miss]]
+bank = 4
+addr = 0x40BE
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x40BF
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x40C0
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x40C2
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x40C3
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x40C4
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x40C6
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x40C7
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x40C8
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x40CA
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x40CB
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x40CC
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x40CE
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x40CF
+hits = 96
+
+[[miss]]
+bank = 4
+addr = 0x40D0
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x40D2
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x40D3
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x40D4
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x40D6
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x40D7
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x40D8
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x40DA
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x40DB
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x40DC
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x40DD
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x40DE
+hits = 25
+
+[[miss]]
+bank = 4
+addr = 0x40E0
+hits = 25
+
+[[miss]]
+bank = 4
+addr = 0x40E1
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x40E3
+hits = 10
+
+[[miss]]
+bank = 4
+addr = 0x40E6
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x40E7
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x40E8
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x40EA
+hits = 3376
+
+[[miss]]
+bank = 4
+addr = 0x40EC
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x40ED
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x40EE
+hits = 32
+
+[[miss]]
+bank = 4
+addr = 0x40F0
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x40F1
+hits = 42
+
+[[miss]]
+bank = 4
+addr = 0x40F2
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x40F4
+hits = 105
+
+[[miss]]
+bank = 4
+addr = 0x40F5
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x40F6
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x40F8
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x40F9
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x40FA
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x40FC
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x40FD
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x40FE
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x4100
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x4101
+hits = 107
+
+[[miss]]
+bank = 4
+addr = 0x4102
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x4104
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4105
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4106
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x4108
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4109
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x410A
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x410B
+hits = 28
+
+[[miss]]
+bank = 4
+addr = 0x410C
+hits = 18
+
+[[miss]]
+bank = 4
+addr = 0x410E
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x410F
+hits = 15
+
+[[miss]]
+bank = 4
+addr = 0x4111
+hits = 30
+
+[[miss]]
+bank = 4
+addr = 0x4114
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4115
+hits = 14
+
+[[miss]]
+bank = 4
+addr = 0x4116
+hits = 14
+
+[[miss]]
+bank = 4
+addr = 0x4118
+hits = 3377
+
+[[miss]]
+bank = 4
+addr = 0x411A
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x411B
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x411C
+hits = 88
+
+[[miss]]
+bank = 4
+addr = 0x411E
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x411F
+hits = 42
+
+[[miss]]
+bank = 4
+addr = 0x4120
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x4122
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x4123
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x4124
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x4126
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x4127
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4128
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x412A
+hits = 90
+
+[[miss]]
+bank = 4
+addr = 0x412B
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x412C
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x412E
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x412F
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4130
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4132
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4133
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4134
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x4136
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4137
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4138
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x4139
+hits = 29
+
+[[miss]]
+bank = 4
+addr = 0x413A
+hits = 27
+
+[[miss]]
+bank = 4
+addr = 0x413C
+hits = 11
+
+[[miss]]
+bank = 4
+addr = 0x413D
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x413F
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x4142
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4143
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x4144
+hits = 11
+
+[[miss]]
+bank = 4
+addr = 0x4146
+hits = 3370
+
+[[miss]]
+bank = 4
+addr = 0x4148
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x4149
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x414A
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x414C
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x414D
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x414E
+hits = 107
+
+[[miss]]
+bank = 4
+addr = 0x4150
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x4151
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4152
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4154
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x4155
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x4156
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4158
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x4159
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x415A
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x415C
+hits = 92
+
+[[miss]]
+bank = 4
+addr = 0x415D
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x415E
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x4160
+hits = 31
+
+[[miss]]
+bank = 4
+addr = 0x4161
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x4162
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x4164
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x4165
+hits = 98
+
+[[miss]]
+bank = 4
+addr = 0x4166
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x4167
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x4168
+hits = 24
+
+[[miss]]
+bank = 4
+addr = 0x416A
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x416B
+hits = 22
+
+[[miss]]
+bank = 4
+addr = 0x416D
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x4170
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4171
+hits = 27
+
+[[miss]]
+bank = 4
+addr = 0x4172
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x4174
+hits = 3370
+
+[[miss]]
+bank = 4
+addr = 0x4176
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x4177
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x4178
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x417A
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x417B
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x417C
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x417E
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x417F
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x4180
+hits = 92
+
+[[miss]]
+bank = 4
+addr = 0x4182
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x4183
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x4184
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4186
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x4187
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x4188
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x418A
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x418B
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x418C
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x418E
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x418F
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x4190
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x4192
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x4193
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x4194
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x4195
+hits = 28
+
+[[miss]]
+bank = 4
+addr = 0x4196
+hits = 32
+
+[[miss]]
+bank = 4
+addr = 0x4198
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x4199
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x419B
+hits = 24
+
+[[miss]]
+bank = 4
+addr = 0x419E
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x419F
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x41A0
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x41A2
+hits = 3373
+
+[[miss]]
+bank = 4
+addr = 0x41A4
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x41A5
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x41A6
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x41A8
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x41A9
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x41AA
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x41AC
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x41AD
+hits = 36
+
+[[miss]]
+bank = 4
+addr = 0x41AE
+hits = 46
+
+[[miss]]
+bank = 4
+addr = 0x41B0
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x41B1
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x41B2
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x41B4
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x41B5
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x41B6
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x41B8
+hits = 46
+
+[[miss]]
+bank = 4
+addr = 0x41B9
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x41BA
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x41BC
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x41BD
+hits = 38
+
+[[miss]]
+bank = 4
+addr = 0x41BE
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x41C0
+hits = 87
+
+[[miss]]
+bank = 4
+addr = 0x41C1
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x41C2
+hits = 39
+
+[[miss]]
+bank = 4
+addr = 0x41C3
+hits = 17
+
+[[miss]]
+bank = 4
+addr = 0x41C4
+hits = 30
+
+[[miss]]
+bank = 4
+addr = 0x41C6
+hits = 4
+
+[[miss]]
+bank = 4
+addr = 0x41C9
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x41CC
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x41CD
+hits = 19
+
+[[miss]]
+bank = 4
+addr = 0x41CE
+hits = 8
+
+[[miss]]
+bank = 4
+addr = 0x41D0
+hits = 3373
+
+[[miss]]
+bank = 4
+addr = 0x41D2
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x41D3
+hits = 89
+
+[[miss]]
+bank = 4
+addr = 0x41D4
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x41D6
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x41D7
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x41D8
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x41DA
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x41DB
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x41DC
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x41DE
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x41DF
+hits = 38
+
+[[miss]]
+bank = 4
+addr = 0x41E0
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x41E2
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x41E3
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x41E4
+hits = 27
+
+[[miss]]
+bank = 4
+addr = 0x41E6
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x41E7
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x41E8
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x41EA
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x41EB
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x41EC
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x41EE
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x41EF
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x41F0
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x41F1
+hits = 32
+
+[[miss]]
+bank = 4
+addr = 0x41F2
+hits = 14
+
+[[miss]]
+bank = 4
+addr = 0x41F4
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x41F5
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x41F7
+hits = 8
+
+[[miss]]
+bank = 4
+addr = 0x41FA
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x41FB
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x41FC
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x41FE
+hits = 3379
+
+[[miss]]
+bank = 4
+addr = 0x4200
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x4201
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x4202
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4204
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4205
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4206
+hits = 93
+
+[[miss]]
+bank = 4
+addr = 0x4208
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x4209
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x420A
+hits = 90
+
+[[miss]]
+bank = 4
+addr = 0x420C
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x420D
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x420E
+hits = 46
+
+[[miss]]
+bank = 4
+addr = 0x4210
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x4211
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x4212
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x4214
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x4215
+hits = 87
+
+[[miss]]
+bank = 4
+addr = 0x4216
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x4218
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x4219
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x421A
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x421C
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x421D
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x421E
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x421F
+hits = 26
+
+[[miss]]
+bank = 4
+addr = 0x4220
+hits = 44
+
+[[miss]]
+bank = 4
+addr = 0x4222
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x4223
+hits = 4
+
+[[miss]]
+bank = 4
+addr = 0x4225
+hits = 42
+
+[[miss]]
+bank = 4
+addr = 0x4228
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4229
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x422A
+hits = 1
+
+[[miss]]
+bank = 4
+addr = 0x4256
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4257
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x4258
+hits = 26
+
+[[miss]]
+bank = 4
+addr = 0x425A
+hits = 3367
+
+[[miss]]
+bank = 4
+addr = 0x425C
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x425D
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x425E
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x4260
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4261
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x4262
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x4264
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x4265
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x4266
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4268
+hits = 94
+
+[[miss]]
+bank = 4
+addr = 0x4269
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x426A
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x426C
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x426D
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x426E
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x4270
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x4271
+hits = 88
+
+[[miss]]
+bank = 4
+addr = 0x4272
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x4274
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x4275
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x4276
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x4278
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4279
+hits = 34
+
+[[miss]]
+bank = 4
+addr = 0x427A
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x427B
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x427C
+hits = 20
+
+[[miss]]
+bank = 4
+addr = 0x427E
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x427F
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x4281
+hits = 26
+
+[[miss]]
+bank = 4
+addr = 0x4284
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4285
+hits = 4
+
+[[miss]]
+bank = 4
+addr = 0x4286
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x4288
+hits = 3375
+
+[[miss]]
+bank = 4
+addr = 0x428A
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x428B
+hits = 47
+
+[[miss]]
+bank = 4
+addr = 0x428C
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x428E
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x428F
+hits = 46
+
+[[miss]]
+bank = 4
+addr = 0x4290
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x4292
+hits = 91
+
+[[miss]]
+bank = 4
+addr = 0x4293
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x4294
+hits = 39
+
+[[miss]]
+bank = 4
+addr = 0x4296
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x4297
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4298
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x429A
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x429B
+hits = 83
+
+[[miss]]
+bank = 4
+addr = 0x429C
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x429E
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x429F
+hits = 102
+
+[[miss]]
+bank = 4
+addr = 0x42A0
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x42A2
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x42A3
+hits = 45
+
+[[miss]]
+bank = 4
+addr = 0x42A4
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x42A6
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x42A7
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x42A8
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x42A9
+hits = 44
+
+[[miss]]
+bank = 4
+addr = 0x42AA
+hits = 37
+
+[[miss]]
+bank = 4
+addr = 0x42AC
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x42AD
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x42AF
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x42B2
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x42B3
+hits = 8
+
+[[miss]]
+bank = 4
+addr = 0x42B4
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x42B6
+hits = 3384
+
+[[miss]]
+bank = 4
+addr = 0x42B8
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x42B9
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x42BA
+hits = 42
+
+[[miss]]
+bank = 4
+addr = 0x42BC
+hits = 88
+
+[[miss]]
+bank = 4
+addr = 0x42BD
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x42BE
+hits = 89
+
+[[miss]]
+bank = 4
+addr = 0x42C0
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x42C1
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x42C2
+hits = 38
+
+[[miss]]
+bank = 4
+addr = 0x42C4
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x42C5
+hits = 99
+
+[[miss]]
+bank = 4
+addr = 0x42C6
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x42C8
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x42C9
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x42CA
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x42CC
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x42CD
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x42CE
+hits = 42
+
+[[miss]]
+bank = 4
+addr = 0x42D0
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x42D1
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x42D2
+hits = 89
+
+[[miss]]
+bank = 4
+addr = 0x42D4
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x42D5
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x42D6
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x42D7
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x42D8
+hits = 39
+
+[[miss]]
+bank = 4
+addr = 0x42DA
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x42DB
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x42DD
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x42E0
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x42E1
+hits = 15
+
+[[miss]]
+bank = 4
+addr = 0x42E2
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x42E4
+hits = 3377
+
+[[miss]]
+bank = 4
+addr = 0x42E6
+hits = 94
+
+[[miss]]
+bank = 4
+addr = 0x42E7
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x42E8
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x42EA
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x42EB
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x42EC
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x42EE
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x42EF
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x42F0
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x42F2
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x42F3
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x42F4
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x42F6
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x42F7
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x42F8
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x42FA
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x42FB
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x42FC
+hits = 90
+
+[[miss]]
+bank = 4
+addr = 0x42FE
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x42FF
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4300
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x4302
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x4303
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x4304
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4305
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x4306
+hits = 33
+
+[[miss]]
+bank = 4
+addr = 0x4308
+hits = 8
+
+[[miss]]
+bank = 4
+addr = 0x4309
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x430B
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x430E
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x430F
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x4310
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x4312
+hits = 3372
+
+[[miss]]
+bank = 4
+addr = 0x4314
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4315
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x4316
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4318
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x4319
+hits = 97
+
+[[miss]]
+bank = 4
+addr = 0x431A
+hits = 96
+
+[[miss]]
+bank = 4
+addr = 0x431C
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x431D
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x431E
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4320
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x4321
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4322
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x4324
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x4325
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x4326
+hits = 87
+
+[[miss]]
+bank = 4
+addr = 0x4328
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x4329
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x432A
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x432C
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x432D
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x432E
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x4330
+hits = 94
+
+[[miss]]
+bank = 4
+addr = 0x4331
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x4332
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x4333
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x4334
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x4336
+hits = 30
+
+[[miss]]
+bank = 4
+addr = 0x4337
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x4339
+hits = 10
+
+[[miss]]
+bank = 4
+addr = 0x433C
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x433D
+hits = 19
+
+[[miss]]
+bank = 4
+addr = 0x433E
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x4340
+hits = 3373
+
+[[miss]]
+bank = 4
+addr = 0x4342
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x4343
+hits = 92
+
+[[miss]]
+bank = 4
+addr = 0x4344
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x4346
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4347
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x4348
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x434A
+hits = 47
+
+[[miss]]
+bank = 4
+addr = 0x434B
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x434C
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x434E
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x434F
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x4350
+hits = 89
+
+[[miss]]
+bank = 4
+addr = 0x4352
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x4353
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x4354
+hits = 31
+
+[[miss]]
+bank = 4
+addr = 0x4356
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x4357
+hits = 47
+
+[[miss]]
+bank = 4
+addr = 0x4358
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x435A
+hits = 96
+
+[[miss]]
+bank = 4
+addr = 0x435B
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x435C
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x435E
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x435F
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4360
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x4361
+hits = 37
+
+[[miss]]
+bank = 4
+addr = 0x4362
+hits = 20
+
+[[miss]]
+bank = 4
+addr = 0x4364
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x4365
+hits = 8
+
+[[miss]]
+bank = 4
+addr = 0x4367
+hits = 11
+
+[[miss]]
+bank = 4
+addr = 0x436A
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x436B
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x436C
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x436E
+hits = 3380
+
+[[miss]]
+bank = 4
+addr = 0x4370
+hits = 39
+
+[[miss]]
+bank = 4
+addr = 0x4371
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x4372
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4374
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4375
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x4376
+hits = 94
+
+[[miss]]
+bank = 4
+addr = 0x4378
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x4379
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x437A
+hits = 90
+
+[[miss]]
+bank = 4
+addr = 0x437C
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x437D
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x437E
+hits = 47
+
+[[miss]]
+bank = 4
+addr = 0x4380
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x4381
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4382
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4384
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x4385
+hits = 88
+
+[[miss]]
+bank = 4
+addr = 0x4386
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x4388
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4389
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x438A
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x438C
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x438D
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x438E
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x438F
+hits = 26
+
+[[miss]]
+bank = 4
+addr = 0x4390
+hits = 44
+
+[[miss]]
+bank = 4
+addr = 0x4392
+hits = 19
+
+[[miss]]
+bank = 4
+addr = 0x4393
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x4395
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x4398
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4399
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x439A
+hits = 1
+
+[[miss]]
+bank = 4
+addr = 0x439C
+hits = 3378
+
+[[miss]]
+bank = 4
+addr = 0x439E
+hits = 39
+
+[[miss]]
+bank = 4
+addr = 0x439F
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x43A0
+hits = 99
+
+[[miss]]
+bank = 4
+addr = 0x43A2
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x43A3
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x43A4
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x43A6
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x43A7
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x43A8
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x43AA
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x43AB
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x43AC
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x43AE
+hits = 95
+
+[[miss]]
+bank = 4
+addr = 0x43AF
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x43B0
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x43B2
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x43B3
+hits = 88
+
+[[miss]]
+bank = 4
+addr = 0x43B4
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x43B6
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x43B7
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x43B8
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x43BA
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x43BB
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x43BC
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x43BD
+hits = 22
+
+[[miss]]
+bank = 4
+addr = 0x43BE
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x43C0
+hits = 15
+
+[[miss]]
+bank = 4
+addr = 0x43C1
+hits = 4
+
+[[miss]]
+bank = 4
+addr = 0x43C3
+hits = 27
+
+[[miss]]
+bank = 4
+addr = 0x43C6
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x43C7
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x43C8
+hits = 25
+
+[[miss]]
+bank = 4
+addr = 0x43CA
+hits = 3367
+
+[[miss]]
+bank = 4
+addr = 0x43CC
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x43CD
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x43CE
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x43D0
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x43D1
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x43D2
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x43D4
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x43D5
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x43D6
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x43D8
+hits = 93
+
+[[miss]]
+bank = 4
+addr = 0x43D9
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x43DA
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x43DC
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x43DD
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x43DE
+hits = 44
+
+[[miss]]
+bank = 4
+addr = 0x43E0
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x43E1
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x43E2
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x43E4
+hits = 39
+
+[[miss]]
+bank = 4
+addr = 0x43E5
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x43E6
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x43E8
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x43E9
+hits = 32
+
+[[miss]]
+bank = 4
+addr = 0x43EA
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x43EB
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x43EC
+hits = 20
+
+[[miss]]
+bank = 4
+addr = 0x43EE
+hits = 11
+
+[[miss]]
+bank = 4
+addr = 0x43EF
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x43F1
+hits = 25
+
+[[miss]]
+bank = 4
+addr = 0x43F4
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x43F5
+hits = 4
+
+[[miss]]
+bank = 4
+addr = 0x43F6
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x43F8
+hits = 3375
+
+[[miss]]
+bank = 4
+addr = 0x43FA
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x43FB
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x43FC
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x43FE
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x43FF
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x4400
+hits = 103
+
+[[miss]]
+bank = 4
+addr = 0x4402
+hits = 89
+
+[[miss]]
+bank = 4
+addr = 0x4403
+hits = 75
+
+[[miss]]
+bank = 4
+addr = 0x4404
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x4406
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x4407
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x4408
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x440A
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x440B
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x440C
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x440E
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x440F
+hits = 110
+
+[[miss]]
+bank = 4
+addr = 0x4410
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x4412
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x4413
+hits = 44
+
+[[miss]]
+bank = 4
+addr = 0x4414
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x4416
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4417
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x4418
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x4419
+hits = 45
+
+[[miss]]
+bank = 4
+addr = 0x441A
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x441C
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x441D
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x441F
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x4422
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4423
+hits = 8
+
+[[miss]]
+bank = 4
+addr = 0x4424
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x4426
+hits = 3385
+
+[[miss]]
+bank = 4
+addr = 0x4428
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x4429
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x442A
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x442C
+hits = 87
+
+[[miss]]
+bank = 4
+addr = 0x442D
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x442E
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x4430
+hits = 34
+
+[[miss]]
+bank = 4
+addr = 0x4431
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x4432
+hits = 37
+
+[[miss]]
+bank = 4
+addr = 0x4434
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x4435
+hits = 101
+
+[[miss]]
+bank = 4
+addr = 0x4436
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4438
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4439
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x443A
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x443C
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x443D
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x443E
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x4440
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x4441
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x4442
+hits = 99
+
+[[miss]]
+bank = 4
+addr = 0x4444
+hits = 83
+
+[[miss]]
+bank = 4
+addr = 0x4445
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x4446
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x4447
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x4448
+hits = 37
+
+[[miss]]
+bank = 4
+addr = 0x444A
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x444B
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x444D
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x4450
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x4451
+hits = 15
+
+[[miss]]
+bank = 4
+addr = 0x4452
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x4454
+hits = 3377
+
+[[miss]]
+bank = 4
+addr = 0x4456
+hits = 91
+
+[[miss]]
+bank = 4
+addr = 0x4457
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x4458
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x445A
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x445B
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x445C
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x445E
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x445F
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4460
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x4462
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x4463
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4464
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4466
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x4467
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x4468
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x446A
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x446B
+hits = 83
+
+[[miss]]
+bank = 4
+addr = 0x446C
+hits = 92
+
+[[miss]]
+bank = 4
+addr = 0x446E
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x446F
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x4470
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x4472
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4473
+hits = 45
+
+[[miss]]
+bank = 4
+addr = 0x4474
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x4475
+hits = 42
+
+[[miss]]
+bank = 4
+addr = 0x4476
+hits = 33
+
+[[miss]]
+bank = 4
+addr = 0x4478
+hits = 8
+
+[[miss]]
+bank = 4
+addr = 0x4479
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x447B
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x447E
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x447F
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x4480
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x4482
+hits = 3372
+
+[[miss]]
+bank = 4
+addr = 0x4484
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x4485
+hits = 42
+
+[[miss]]
+bank = 4
+addr = 0x4486
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4488
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x4489
+hits = 102
+
+[[miss]]
+bank = 4
+addr = 0x448A
+hits = 95
+
+[[miss]]
+bank = 4
+addr = 0x448C
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x448D
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x448E
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4490
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x4491
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4492
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x4494
+hits = 48
+
+[[miss]]
+bank = 4
+addr = 0x4495
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x4496
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x4498
+hits = 90
+
+[[miss]]
+bank = 4
+addr = 0x4499
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x449A
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x449C
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x449D
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x449E
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x44A0
+hits = 94
+
+[[miss]]
+bank = 4
+addr = 0x44A1
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x44A2
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x44A3
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x44A4
+hits = 47
+
+[[miss]]
+bank = 4
+addr = 0x44A6
+hits = 29
+
+[[miss]]
+bank = 4
+addr = 0x44A7
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x44A9
+hits = 11
+
+[[miss]]
+bank = 4
+addr = 0x44AC
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x44AD
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x44AE
+hits = 8
+
+[[miss]]
+bank = 4
+addr = 0x44B0
+hits = 3369
+
+[[miss]]
+bank = 4
+addr = 0x44B2
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x44B3
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x44B4
+hits = 45
+
+[[miss]]
+bank = 4
+addr = 0x44B6
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x44B7
+hits = 89
+
+[[miss]]
+bank = 4
+addr = 0x44B8
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x44BA
+hits = 46
+
+[[miss]]
+bank = 4
+addr = 0x44BB
+hits = 88
+
+[[miss]]
+bank = 4
+addr = 0x44BC
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x44BE
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x44BF
+hits = 29
+
+[[miss]]
+bank = 4
+addr = 0x44C0
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x44C2
+hits = 37
+
+[[miss]]
+bank = 4
+addr = 0x44C3
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x44C4
+hits = 98
+
+[[miss]]
+bank = 4
+addr = 0x44C6
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x44C7
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x44C8
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x44CA
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x44CB
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x44CC
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x44CE
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x44CF
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x44D0
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x44D1
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x44D2
+hits = 45
+
+[[miss]]
+bank = 4
+addr = 0x44D4
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x44D5
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x44D7
+hits = 19
+
+[[miss]]
+bank = 4
+addr = 0x44DA
+hits = 1120
+
+[[miss]]
+bank = 4
+addr = 0x44DB
+hits = 2
+
+[[miss]]
+bank = 4
+addr = 0x44DC
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x44DE
+hits = 3387
+
+[[miss]]
+bank = 4
+addr = 0x44E0
+hits = 97
+
+[[miss]]
+bank = 4
+addr = 0x44E1
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x44E2
+hits = 55
+
+[[miss]]
+bank = 4
+addr = 0x44E4
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x44E5
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x44E6
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x44E8
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x44E9
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x44EA
+hits = 47
+
+[[miss]]
+bank = 4
+addr = 0x44EC
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x44ED
+hits = 87
+
+[[miss]]
+bank = 4
+addr = 0x44EE
+hits = 83
+
+[[miss]]
+bank = 4
+addr = 0x44F0
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x44F1
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x44F2
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x44F4
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x44F5
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x44F6
+hits = 81
+
+[[miss]]
+bank = 4
+addr = 0x44F8
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x44F9
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x44FA
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x44FC
+hits = 83
+
+[[miss]]
+bank = 4
+addr = 0x44FD
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x44FE
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x44FF
+hits = 19
+
+[[miss]]
+bank = 4
+addr = 0x4500
+hits = 34
+
+[[miss]]
+bank = 4
+addr = 0x4502
+hits = 15
+
+[[miss]]
+bank = 4
+addr = 0x4503
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x4505
+hits = 14
+
+[[miss]]
+bank = 4
+addr = 0x4508
+hits = 1110
+
+[[miss]]
+bank = 4
+addr = 0x4509
+hits = 10
+
+[[miss]]
+bank = 4
+addr = 0x450A
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x450C
+hits = 3349
+
+[[miss]]
+bank = 4
+addr = 0x450E
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x450F
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4510
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4512
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x4513
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x4514
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x4516
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4517
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x4518
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x451A
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x451B
+hits = 62
+
+[[miss]]
+bank = 4
+addr = 0x451C
+hits = 51
+
+[[miss]]
+bank = 4
+addr = 0x451E
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x451F
+hits = 93
+
+[[miss]]
+bank = 4
+addr = 0x4520
+hits = 78
+
+[[miss]]
+bank = 4
+addr = 0x4522
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x4523
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x4524
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4526
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x4527
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x4528
+hits = 83
+
+[[miss]]
+bank = 4
+addr = 0x452A
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x452B
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x452C
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x452D
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x452E
+hits = 25
+
+[[miss]]
+bank = 4
+addr = 0x4530
+hits = 25
+
+[[miss]]
+bank = 4
+addr = 0x4531
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x4533
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x4536
+hits = 1110
+
+[[miss]]
+bank = 4
+addr = 0x4537
+hits = 10
+
+[[miss]]
+bank = 4
+addr = 0x4538
+hits = 4
+
+[[miss]]
+bank = 4
+addr = 0x453A
+hits = 3346
+
+[[miss]]
+bank = 4
+addr = 0x453C
+hits = 67
+
+[[miss]]
+bank = 4
+addr = 0x453D
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x453E
+hits = 32
+
+[[miss]]
+bank = 4
+addr = 0x4540
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x4541
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x4542
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x4544
+hits = 101
+
+[[miss]]
+bank = 4
+addr = 0x4545
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x4546
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x4548
+hits = 65
+
+[[miss]]
+bank = 4
+addr = 0x4549
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x454A
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x454C
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x454D
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x454E
+hits = 53
+
+[[miss]]
+bank = 4
+addr = 0x4550
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x4551
+hits = 104
+
+[[miss]]
+bank = 4
+addr = 0x4552
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x4554
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4555
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4556
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x4558
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x4559
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x455A
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x455B
+hits = 28
+
+[[miss]]
+bank = 4
+addr = 0x455C
+hits = 18
+
+[[miss]]
+bank = 4
+addr = 0x455E
+hits = 12
+
+[[miss]]
+bank = 4
+addr = 0x455F
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x4561
+hits = 31
+
+[[miss]]
+bank = 4
+addr = 0x4564
+hits = 1106
+
+[[miss]]
+bank = 4
+addr = 0x4565
+hits = 14
+
+[[miss]]
+bank = 4
+addr = 0x4566
+hits = 13
+
+[[miss]]
+bank = 4
+addr = 0x4568
+hits = 3335
+
+[[miss]]
+bank = 4
+addr = 0x456A
+hits = 49
+
+[[miss]]
+bank = 4
+addr = 0x456B
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x456C
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x456E
+hits = 85
+
+[[miss]]
+bank = 4
+addr = 0x456F
+hits = 45
+
+[[miss]]
+bank = 4
+addr = 0x4570
+hits = 59
+
+[[miss]]
+bank = 4
+addr = 0x4572
+hits = 68
+
+[[miss]]
+bank = 4
+addr = 0x4573
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x4574
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x4576
+hits = 84
+
+[[miss]]
+bank = 4
+addr = 0x4577
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4578
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x457A
+hits = 90
+
+[[miss]]
+bank = 4
+addr = 0x457B
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x457C
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x457E
+hits = 50
+
+[[miss]]
+bank = 4
+addr = 0x457F
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x4580
+hits = 54
+
+[[miss]]
+bank = 4
+addr = 0x4582
+hits = 76
+
+[[miss]]
+bank = 4
+addr = 0x4583
+hits = 74
+
+[[miss]]
+bank = 4
+addr = 0x4584
+hits = 86
+
+[[miss]]
+bank = 4
+addr = 0x4586
+hits = 72
+
+[[miss]]
+bank = 4
+addr = 0x4587
+hits = 73
+
+[[miss]]
+bank = 4
+addr = 0x4588
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x4589
+hits = 29
+
+[[miss]]
+bank = 4
+addr = 0x458A
+hits = 25
+
+[[miss]]
+bank = 4
+addr = 0x458C
+hits = 10
+
+[[miss]]
+bank = 4
+addr = 0x458D
+hits = 5
+
+[[miss]]
+bank = 4
+addr = 0x458F
+hits = 6
+
+[[miss]]
+bank = 4
+addr = 0x4592
+hits = 1106
+
+[[miss]]
+bank = 4
+addr = 0x4593
+hits = 16
+
+[[miss]]
+bank = 4
+addr = 0x4594
+hits = 11
+
+[[miss]]
+bank = 4
+addr = 0x4596
+hits = 3330
+
+[[miss]]
+bank = 4
+addr = 0x4598
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x4599
+hits = 64
+
+[[miss]]
+bank = 4
+addr = 0x459A
+hits = 61
+
+[[miss]]
+bank = 4
+addr = 0x459C
+hits = 52
+
+[[miss]]
+bank = 4
+addr = 0x459D
+hits = 71
+
+[[miss]]
+bank = 4
+addr = 0x459E
+hits = 107
+
+[[miss]]
+bank = 4
+addr = 0x45A0
+hits = 82
+
+[[miss]]
+bank = 4
+addr = 0x45A1
+hits = 56
+
+[[miss]]
+bank = 4
+addr = 0x45A2
+hits = 57
+
+[[miss]]
+bank = 4
+addr = 0x45A4
+hits = 58
+
+[[miss]]
+bank = 4
+addr = 0x45A5
+hits = 43
+
+[[miss]]
+bank = 4
+addr = 0x45A6
+hits = 70
+
+[[miss]]
+bank = 4
+addr = 0x45A8
+hits = 80
+
+[[miss]]
+bank = 4
+addr = 0x45A9
+hits = 66
+
+[[miss]]
+bank = 4
+addr = 0x45AA
+hits = 41
+
+[[miss]]
+bank = 4
+addr = 0x45AC
+hits = 88
+
+[[miss]]
+bank = 4
+addr = 0x45AD
+hits = 79
+
+[[miss]]
+bank = 4
+addr = 0x45AE
+hits = 63
+
+[[miss]]
+bank = 4
+addr = 0x45B0
+hits = 33
+
+[[miss]]
+bank = 4
+addr = 0x45B1
+hits = 60
+
+[[miss]]
+bank = 4
+addr = 0x45B2
+hits = 40
+
+[[miss]]
+bank = 4
+addr = 0x45B4
+hits = 77
+
+[[miss]]
+bank = 4
+addr = 0x45B5
+hits = 97
+
+[[miss]]
+bank = 4
+addr = 0x45B6
+hits = 69
+
+[[miss]]
+bank = 4
+addr = 0x45B7
+hits = 35
+
+[[miss]]
+bank = 4
+addr = 0x45B8
+hits = 22
+
+[[miss]]
+bank = 4
+addr = 0x45BA
+hits = 7
+
+[[miss]]
+bank = 4
+addr = 0x45BB
+hits = 22
+
+[[miss]]
+bank = 4
+addr = 0x45BD
+hits = 9
+
+[[miss]]
+bank = 4
+addr = 0x4662
+hits = 1
+
+[[miss]]
+bank = 4
+addr = 0x4669
+hits = 1
+
+[[miss]]
+bank = 4
 addr = 0x575E
 hits = 359
 
@@ -6392,6 +11602,11 @@ addr = 0x5825
 hits = 1
 
 [[miss]]
+bank = 4
+addr = 0x6195
+hits = 1
+
+[[miss]]
 bank = 5
 addr = 0x4000
 hits = 359
@@ -6715,6 +11930,611 @@ hits = 11
 bank = 5
 addr = 0x423B
 hits = 1
+
+[[miss]]
+bank = 5
+addr = 0x436A
+hits = 62
+
+[[miss]]
+bank = 5
+addr = 0x5485
+hits = 214382
+
+[[miss]]
+bank = 5
+addr = 0x5487
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x548A
+hits = 11
+
+[[miss]]
+bank = 5
+addr = 0x548D
+hits = 8
+
+[[miss]]
+bank = 5
+addr = 0x548F
+hits = 8
+
+[[miss]]
+bank = 5
+addr = 0x5492
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x5494
+hits = 3
+
+[[miss]]
+bank = 5
+addr = 0x5495
+hits = 3
+
+[[miss]]
+bank = 5
+addr = 0x5498
+hits = 192538
+
+[[miss]]
+bank = 5
+addr = 0x549B
+hits = 5
+
+[[miss]]
+bank = 5
+addr = 0x549C
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x549F
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x54A2
+hits = 192020
+
+[[miss]]
+bank = 5
+addr = 0x54A5
+hits = 182480
+
+[[miss]]
+bank = 5
+addr = 0x54A8
+hits = 11
+
+[[miss]]
+bank = 5
+addr = 0x54AB
+hits = 8
+
+[[miss]]
+bank = 5
+addr = 0x54AE
+hits = 61244
+
+[[miss]]
+bank = 5
+addr = 0x54B1
+hits = 11
+
+[[miss]]
+bank = 5
+addr = 0x54B3
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x54B5
+hits = 1
+
+[[miss]]
+bank = 5
+addr = 0x54B8
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x54BD
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x54BE
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x54C1
+hits = 12
+
+[[miss]]
+bank = 5
+addr = 0x54C4
+hits = 5
+
+[[miss]]
+bank = 5
+addr = 0x54C6
+hits = 8
+
+[[miss]]
+bank = 5
+addr = 0x54C7
+hits = 1
+
+[[miss]]
+bank = 5
+addr = 0x54C8
+hits = 3
+
+[[miss]]
+bank = 5
+addr = 0x54CA
+hits = 3
+
+[[miss]]
+bank = 5
+addr = 0x54CD
+hits = 61244
+
+[[miss]]
+bank = 5
+addr = 0x54CE
+hits = 9
+
+[[miss]]
+bank = 5
+addr = 0x54D1
+hits = 61244
+
+[[miss]]
+bank = 5
+addr = 0x54D2
+hits = 5
+
+[[miss]]
+bank = 5
+addr = 0x54D3
+hits = 1
+
+[[miss]]
+bank = 5
+addr = 0x54D6
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x54D9
+hits = 7
+
+[[miss]]
+bank = 5
+addr = 0x54DC
+hits = 10
+
+[[miss]]
+bank = 5
+addr = 0x54DE
+hits = 3
+
+[[miss]]
+bank = 5
+addr = 0x54E1
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x54E4
+hits = 61230
+
+[[miss]]
+bank = 5
+addr = 0x54E7
+hits = 61230
+
+[[miss]]
+bank = 5
+addr = 0x54EA
+hits = 61230
+
+[[miss]]
+bank = 5
+addr = 0x54ED
+hits = 27
+
+[[miss]]
+bank = 5
+addr = 0x54EE
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x54EF
+hits = 9
+
+[[miss]]
+bank = 5
+addr = 0x54F2
+hits = 61230
+
+[[miss]]
+bank = 5
+addr = 0x54F5
+hits = 61230
+
+[[miss]]
+bank = 5
+addr = 0x54F8
+hits = 19
+
+[[miss]]
+bank = 5
+addr = 0x54FA
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x54FC
+hits = 12
+
+[[miss]]
+bank = 5
+addr = 0x54FF
+hits = 7
+
+[[miss]]
+bank = 5
+addr = 0x5501
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x5503
+hits = 12
+
+[[miss]]
+bank = 5
+addr = 0x5506
+hits = 20
+
+[[miss]]
+bank = 5
+addr = 0x5507
+hits = 5
+
+[[miss]]
+bank = 5
+addr = 0x5509
+hits = 10
+
+[[miss]]
+bank = 5
+addr = 0x550C
+hits = 9
+
+[[miss]]
+bank = 5
+addr = 0x550D
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x5510
+hits = 30
+
+[[miss]]
+bank = 5
+addr = 0x5511
+hits = 8
+
+[[miss]]
+bank = 5
+addr = 0x5513
+hits = 5
+
+[[miss]]
+bank = 5
+addr = 0x5516
+hits = 61163
+
+[[miss]]
+bank = 5
+addr = 0x5519
+hits = 61163
+
+[[miss]]
+bank = 5
+addr = 0x551C
+hits = 61230
+
+[[miss]]
+bank = 5
+addr = 0x551F
+hits = 61230
+
+[[miss]]
+bank = 5
+addr = 0x5522
+hits = 16
+
+[[miss]]
+bank = 5
+addr = 0x5523
+hits = 3
+
+[[miss]]
+bank = 5
+addr = 0x553F
+hits = 61230
+
+[[miss]]
+bank = 5
+addr = 0x5542
+hits = 16
+
+[[miss]]
+bank = 5
+addr = 0x5544
+hits = 15
+
+[[miss]]
+bank = 5
+addr = 0x5547
+hits = 33
+
+[[miss]]
+bank = 5
+addr = 0x5549
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x554A
+hits = 7
+
+[[miss]]
+bank = 5
+addr = 0x554B
+hits = 2
+
+[[miss]]
+bank = 5
+addr = 0x554E
+hits = 15
+
+[[miss]]
+bank = 5
+addr = 0x554F
+hits = 1
+
+[[miss]]
+bank = 5
+addr = 0x5551
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x5553
+hits = 38
+
+[[miss]]
+bank = 5
+addr = 0x5556
+hits = 15
+
+[[miss]]
+bank = 5
+addr = 0x5557
+hits = 8
+
+[[miss]]
+bank = 5
+addr = 0x555A
+hits = 24
+
+[[miss]]
+bank = 5
+addr = 0x555D
+hits = 61168
+
+[[miss]]
+bank = 5
+addr = 0x5560
+hits = 43
+
+[[miss]]
+bank = 5
+addr = 0x5561
+hits = 9
+
+[[miss]]
+bank = 5
+addr = 0x5563
+hits = 11
+
+[[miss]]
+bank = 5
+addr = 0x5566
+hits = 16
+
+[[miss]]
+bank = 5
+addr = 0x5568
+hits = 22
+
+[[miss]]
+bank = 5
+addr = 0x556B
+hits = 61168
+
+[[miss]]
+bank = 5
+addr = 0x556C
+hits = 7
+
+[[miss]]
+bank = 5
+addr = 0x556D
+hits = 7
+
+[[miss]]
+bank = 5
+addr = 0x5570
+hits = 42
+
+[[miss]]
+bank = 5
+addr = 0x5573
+hits = 41
+
+[[miss]]
+bank = 5
+addr = 0x5575
+hits = 39
+
+[[miss]]
+bank = 5
+addr = 0x5576
+hits = 19
+
+[[miss]]
+bank = 5
+addr = 0x5578
+hits = 52
+
+[[miss]]
+bank = 5
+addr = 0x557A
+hits = 36
+
+[[miss]]
+bank = 5
+addr = 0x557D
+hits = 62
+
+[[miss]]
+bank = 5
+addr = 0x557F
+hits = 56
+
+[[miss]]
+bank = 5
+addr = 0x5593
+hits = 61168
+
+[[miss]]
+bank = 5
+addr = 0x5596
+hits = 216
+
+[[miss]]
+bank = 5
+addr = 0x5597
+hits = 35
+
+[[miss]]
+bank = 5
+addr = 0x5599
+hits = 27
+
+[[miss]]
+bank = 5
+addr = 0x559C
+hits = 90
+
+[[miss]]
+bank = 5
+addr = 0x559D
+hits = 29
+
+[[miss]]
+bank = 5
+addr = 0x559E
+hits = 25
+
+[[miss]]
+bank = 5
+addr = 0x559F
+hits = 30
+
+[[miss]]
+bank = 5
+addr = 0x55A1
+hits = 80
+
+[[miss]]
+bank = 5
+addr = 0x55A3
+hits = 2
+
+[[miss]]
+bank = 5
+addr = 0x55A5
+hits = 3
+
+[[miss]]
+bank = 5
+addr = 0x55A8
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x55A9
+hits = 6
+
+[[miss]]
+bank = 5
+addr = 0x55AB
+hits = 2
+
+[[miss]]
+bank = 5
+addr = 0x55AE
+hits = 4702
+
+[[miss]]
+bank = 5
+addr = 0x55B0
+hits = 56466
+
+[[miss]]
+bank = 5
+addr = 0x55B3
+hits = 61168
+
+[[miss]]
+bank = 5
+addr = 0x55B6
+hits = 18
+
+[[miss]]
+bank = 5
+addr = 0x55B7
+hits = 4
+
+[[miss]]
+bank = 5
+addr = 0x55B8
+hits = 6
+
+[[miss]]
+bank = 6
+addr = 0x410E
+hits = 607
+
+[[miss]]
+bank = 6
+addr = 0x4111
+hits = 607
 
 [[miss]]
 bank = 6
@@ -7487,6 +13307,461 @@ addr = 0x4F5D
 hits = 3
 
 [[miss]]
+bank = 8
+addr = 0x5B2A
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x5B36
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x5B41
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x5B43
+hits = 8
+
+[[miss]]
+bank = 8
+addr = 0x5B59
+hits = 8
+
+[[miss]]
+bank = 8
+addr = 0x5B5F
+hits = 8
+
+[[miss]]
+bank = 8
+addr = 0x5B85
+hits = 83
+
+[[miss]]
+bank = 8
+addr = 0x5B88
+hits = 83
+
+[[miss]]
+bank = 8
+addr = 0x5B8B
+hits = 83
+
+[[miss]]
+bank = 8
+addr = 0x5B90
+hits = 83
+
+[[miss]]
+bank = 8
+addr = 0x6116
+hits = 676
+
+[[miss]]
+bank = 8
+addr = 0x62A2
+hits = 3
+
+[[miss]]
+bank = 8
+addr = 0x62AA
+hits = 3
+
+[[miss]]
+bank = 8
+addr = 0x62C0
+hits = 3
+
+[[miss]]
+bank = 8
+addr = 0x62C6
+hits = 3
+
+[[miss]]
+bank = 8
+addr = 0x62DB
+hits = 1421
+
+[[miss]]
+bank = 8
+addr = 0x62E2
+hits = 3
+
+[[miss]]
+bank = 8
+addr = 0x62EF
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x62FD
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x6302
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x68C2
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x68CD
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x6939
+hits = 728
+
+[[miss]]
+bank = 8
+addr = 0x6954
+hits = 728
+
+[[miss]]
+bank = 8
+addr = 0x6957
+hits = 728
+
+[[miss]]
+bank = 8
+addr = 0x695A
+hits = 745
+
+[[miss]]
+bank = 8
+addr = 0x69AC
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x69B8
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x69BB
+hits = 50
+
+[[miss]]
+bank = 8
+addr = 0x69C0
+hits = 50
+
+[[miss]]
+bank = 8
+addr = 0x69C6
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x69CD
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x69D8
+hits = 80
+
+[[miss]]
+bank = 8
+addr = 0x69DB
+hits = 80
+
+[[miss]]
+bank = 8
+addr = 0x69DF
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x69E4
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x69EF
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x69F5
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x6A06
+hits = 98
+
+[[miss]]
+bank = 8
+addr = 0x6A0B
+hits = 98
+
+[[miss]]
+bank = 8
+addr = 0x6A11
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x6A1A
+hits = 32
+
+[[miss]]
+bank = 8
+addr = 0x6A1D
+hits = 32
+
+[[miss]]
+bank = 8
+addr = 0x6A21
+hits = 24
+
+[[miss]]
+bank = 8
+addr = 0x6A24
+hits = 24
+
+[[miss]]
+bank = 8
+addr = 0x6A2B
+hits = 24
+
+[[miss]]
+bank = 8
+addr = 0x6A2E
+hits = 24
+
+[[miss]]
+bank = 8
+addr = 0x6A34
+hits = 24
+
+[[miss]]
+bank = 8
+addr = 0x6A3E
+hits = 2
+
+[[miss]]
+bank = 8
+addr = 0x6A46
+hits = 22
+
+[[miss]]
+bank = 8
+addr = 0x6A49
+hits = 36
+
+[[miss]]
+bank = 8
+addr = 0x6A4C
+hits = 36
+
+[[miss]]
+bank = 8
+addr = 0x6A58
+hits = 6
+
+[[miss]]
+bank = 8
+addr = 0x6A5B
+hits = 150
+
+[[miss]]
+bank = 8
+addr = 0x6A5E
+hits = 150
+
+[[miss]]
+bank = 8
+addr = 0x6A65
+hits = 150
+
+[[miss]]
+bank = 8
+addr = 0x6A68
+hits = 150
+
+[[miss]]
+bank = 8
+addr = 0x6A6D
+hits = 150
+
+[[miss]]
+bank = 8
+addr = 0x6A74
+hits = 4
+
+[[miss]]
+bank = 8
+addr = 0x6A7C
+hits = 146
+
+[[miss]]
+bank = 8
+addr = 0x6A7F
+hits = 178
+
+[[miss]]
+bank = 8
+addr = 0x6A82
+hits = 178
+
+[[miss]]
+bank = 8
+addr = 0x6A89
+hits = 178
+
+[[miss]]
+bank = 8
+addr = 0x6A8C
+hits = 178
+
+[[miss]]
+bank = 8
+addr = 0x6A91
+hits = 178
+
+[[miss]]
+bank = 8
+addr = 0x6A9B
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x6AA3
+hits = 177
+
+[[miss]]
+bank = 8
+addr = 0x6AA6
+hits = 6
+
+[[miss]]
+bank = 8
+addr = 0x6AA9
+hits = 6
+
+[[miss]]
+bank = 8
+addr = 0x75A9
+hits = 17745
+
+[[miss]]
+bank = 8
+addr = 0x75AB
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x762C
+hits = 3549
+
+[[miss]]
+bank = 8
+addr = 0x762E
+hits = 3
+
+[[miss]]
+bank = 8
+addr = 0x762F
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x763E
+hits = 3549
+
+[[miss]]
+bank = 8
+addr = 0x7641
+hits = 6
+
+[[miss]]
+bank = 8
+addr = 0x7643
+hits = 3
+
+[[miss]]
+bank = 8
+addr = 0x76F7
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x76FA
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x76FF
+hits = 1
+
+[[miss]]
+bank = 8
+addr = 0x7704
+hits = 1
+
+[[miss]]
+bank = 9
+addr = 0x4226
+hits = 127
+
+[[miss]]
+bank = 9
+addr = 0x4340
+hits = 1383
+
+[[miss]]
+bank = 9
+addr = 0x4D04
+hits = 4
+
+[[miss]]
+bank = 9
+addr = 0x5937
+hits = 3
+
+[[miss]]
+bank = 9
+addr = 0x593F
+hits = 3
+
+[[miss]]
+bank = 9
+addr = 0x5942
+hits = 3
+
+[[miss]]
+bank = 9
+addr = 0x5951
+hits = 3
+
+[[miss]]
+bank = 9
+addr = 0x5955
+hits = 3
+
+[[miss]]
+bank = 9
+addr = 0x6381
+hits = 1
+
+[[miss]]
+bank = 9
+addr = 0x660E
+hits = 2
+
+[[miss]]
 bank = 9
 addr = 0x7299
 hits = 359
@@ -7617,6 +13892,31 @@ addr = 0x7C10
 hits = 60
 
 [[miss]]
+bank = 10
+addr = 0x5DDF
+hits = 2
+
+[[miss]]
+bank = 10
+addr = 0x5DE2
+hits = 2
+
+[[miss]]
+bank = 10
+addr = 0x5E33
+hits = 1
+
+[[miss]]
+bank = 10
+addr = 0x5E38
+hits = 1
+
+[[miss]]
+bank = 10
+addr = 0x6DF3
+hits = 2586
+
+[[miss]]
 bank = 11
 addr = 0x4000
 hits = 4
@@ -7650,6 +13950,831 @@ hits = 1
 bank = 11
 addr = 0x42F5
 hits = 2
+
+[[miss]]
+bank = 11
+addr = 0x458A
+hits = 144
+
+[[miss]]
+bank = 11
+addr = 0x458F
+hits = 144
+
+[[miss]]
+bank = 11
+addr = 0x4594
+hits = 144
+
+[[miss]]
+bank = 11
+addr = 0x4599
+hits = 144
+
+[[miss]]
+bank = 12
+addr = 0x4446
+hits = 1524
+
+[[miss]]
+bank = 12
+addr = 0x4A21
+hits = 1524
+
+[[miss]]
+bank = 12
+addr = 0x4A24
+hits = 1524
+
+[[miss]]
+bank = 12
+addr = 0x4BBD
+hits = 2311
+
+[[miss]]
+bank = 12
+addr = 0x4BBF
+hits = 3
+
+[[miss]]
+bank = 12
+addr = 0x4BC4
+hits = 2311
+
+[[miss]]
+bank = 12
+addr = 0x4BC7
+hits = 2311
+
+[[miss]]
+bank = 13
+addr = 0x5665
+hits = 7575
+
+[[miss]]
+bank = 13
+addr = 0x5668
+hits = 7575
+
+[[miss]]
+bank = 13
+addr = 0x566B
+hits = 7575
+
+[[miss]]
+bank = 13
+addr = 0x7045
+hits = 421
+
+[[miss]]
+bank = 13
+addr = 0x7048
+hits = 421
+
+[[miss]]
+bank = 13
+addr = 0x704D
+hits = 236
+
+[[miss]]
+bank = 13
+addr = 0x7054
+hits = 56
+
+[[miss]]
+bank = 13
+addr = 0x7057
+hits = 56
+
+[[miss]]
+bank = 13
+addr = 0x705A
+hits = 421
+
+[[miss]]
+bank = 13
+addr = 0x705D
+hits = 421
+
+[[miss]]
+bank = 13
+addr = 0x7060
+hits = 417
+
+[[miss]]
+bank = 14
+addr = 0x414C
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x4151
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x4204
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x4635
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x4640
+hits = 45
+
+[[miss]]
+bank = 14
+addr = 0x468B
+hits = 183
+
+[[miss]]
+bank = 14
+addr = 0x468E
+hits = 183
+
+[[miss]]
+bank = 14
+addr = 0x4698
+hits = 182
+
+[[miss]]
+bank = 14
+addr = 0x469A
+hits = 139
+
+[[miss]]
+bank = 14
+addr = 0x469D
+hits = 321
+
+[[miss]]
+bank = 14
+addr = 0x46A4
+hits = 321
+
+[[miss]]
+bank = 14
+addr = 0x46A7
+hits = 321
+
+[[miss]]
+bank = 14
+addr = 0x46E8
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x46F5
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x46FA
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x4720
+hits = 120
+
+[[miss]]
+bank = 14
+addr = 0x4723
+hits = 120
+
+[[miss]]
+bank = 14
+addr = 0x472D
+hits = 60
+
+[[miss]]
+bank = 14
+addr = 0x472F
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x4734
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x4766
+hits = 139
+
+[[miss]]
+bank = 14
+addr = 0x4769
+hits = 139
+
+[[miss]]
+bank = 14
+addr = 0x4771
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x4774
+hits = 139
+
+[[miss]]
+bank = 14
+addr = 0x4888
+hits = 668
+
+[[miss]]
+bank = 14
+addr = 0x495F
+hits = 480
+
+[[miss]]
+bank = 14
+addr = 0x4962
+hits = 480
+
+[[miss]]
+bank = 14
+addr = 0x4973
+hits = 16
+
+[[miss]]
+bank = 14
+addr = 0x4E56
+hits = 2
+
+[[miss]]
+bank = 14
+addr = 0x4E5E
+hits = 2
+
+[[miss]]
+bank = 14
+addr = 0x4E6A
+hits = 120
+
+[[miss]]
+bank = 14
+addr = 0x4E6D
+hits = 120
+
+[[miss]]
+bank = 14
+addr = 0x4E79
+hits = 326
+
+[[miss]]
+bank = 14
+addr = 0x4E86
+hits = 4
+
+[[miss]]
+bank = 14
+addr = 0x4E93
+hits = 6
+
+[[miss]]
+bank = 14
+addr = 0x4EA4
+hits = 115
+
+[[miss]]
+bank = 14
+addr = 0x4F61
+hits = 447
+
+[[miss]]
+bank = 14
+addr = 0x4F64
+hits = 447
+
+[[miss]]
+bank = 14
+addr = 0x4F74
+hits = 682
+
+[[miss]]
+bank = 14
+addr = 0x4F77
+hits = 686
+
+[[miss]]
+bank = 14
+addr = 0x5229
+hits = 101
+
+[[miss]]
+bank = 14
+addr = 0x522E
+hits = 101
+
+[[miss]]
+bank = 14
+addr = 0x523D
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x5245
+hits = 3
+
+[[miss]]
+bank = 14
+addr = 0x524A
+hits = 3
+
+[[miss]]
+bank = 14
+addr = 0x524C
+hits = 90
+
+[[miss]]
+bank = 14
+addr = 0x524F
+hits = 90
+
+[[miss]]
+bank = 14
+addr = 0x5259
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x525B
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x5264
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x52C5
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x52D6
+hits = 30
+
+[[miss]]
+bank = 14
+addr = 0x52D9
+hits = 30
+
+[[miss]]
+bank = 14
+addr = 0x52EA
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x52EC
+hits = 165
+
+[[miss]]
+bank = 14
+addr = 0x52EF
+hits = 165
+
+[[miss]]
+bank = 14
+addr = 0x52FB
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x5345
+hits = 31
+
+[[miss]]
+bank = 14
+addr = 0x5348
+hits = 31
+
+[[miss]]
+bank = 14
+addr = 0x611B
+hits = 226
+
+[[miss]]
+bank = 14
+addr = 0x611E
+hits = 226
+
+[[miss]]
+bank = 14
+addr = 0x6124
+hits = 16
+
+[[miss]]
+bank = 14
+addr = 0x612C
+hits = 16
+
+[[miss]]
+bank = 14
+addr = 0x6132
+hits = 16
+
+[[miss]]
+bank = 14
+addr = 0x6142
+hits = 16
+
+[[miss]]
+bank = 14
+addr = 0x6189
+hits = 16
+
+[[miss]]
+bank = 14
+addr = 0x618C
+hits = 16
+
+[[miss]]
+bank = 14
+addr = 0x6193
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x619F
+hits = 19
+
+[[miss]]
+bank = 14
+addr = 0x61A4
+hits = 19
+
+[[miss]]
+bank = 14
+addr = 0x61BE
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x61F0
+hits = 49
+
+[[miss]]
+bank = 14
+addr = 0x61FA
+hits = 3
+
+[[miss]]
+bank = 14
+addr = 0x61FD
+hits = 49
+
+[[miss]]
+bank = 14
+addr = 0x6203
+hits = 80
+
+[[miss]]
+bank = 14
+addr = 0x6206
+hits = 80
+
+[[miss]]
+bank = 14
+addr = 0x620B
+hits = 78
+
+[[miss]]
+bank = 14
+addr = 0x620D
+hits = 2
+
+[[miss]]
+bank = 14
+addr = 0x6210
+hits = 2
+
+[[miss]]
+bank = 14
+addr = 0x6213
+hits = 2
+
+[[miss]]
+bank = 14
+addr = 0x6215
+hits = 146
+
+[[miss]]
+bank = 14
+addr = 0x6218
+hits = 146
+
+[[miss]]
+bank = 14
+addr = 0x62CC
+hits = 49
+
+[[miss]]
+bank = 14
+addr = 0x62D2
+hits = 49
+
+[[miss]]
+bank = 14
+addr = 0x74B5
+hits = 26
+
+[[miss]]
+bank = 14
+addr = 0x74B8
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x74C0
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x74D4
+hits = 28
+
+[[miss]]
+bank = 14
+addr = 0x74D7
+hits = 28
+
+[[miss]]
+bank = 14
+addr = 0x74E8
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x74F3
+hits = 81
+
+[[miss]]
+bank = 14
+addr = 0x74F6
+hits = 81
+
+[[miss]]
+bank = 14
+addr = 0x7503
+hits = 6
+
+[[miss]]
+bank = 14
+addr = 0x7506
+hits = 6
+
+[[miss]]
+bank = 14
+addr = 0x750C
+hits = 6
+
+[[miss]]
+bank = 14
+addr = 0x7528
+hits = 390
+
+[[miss]]
+bank = 14
+addr = 0x752D
+hits = 390
+
+[[miss]]
+bank = 14
+addr = 0x7535
+hits = 6
+
+[[miss]]
+bank = 14
+addr = 0x7538
+hits = 6
+
+[[miss]]
+bank = 14
+addr = 0x7549
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x7554
+hits = 12
+
+[[miss]]
+bank = 14
+addr = 0x7557
+hits = 12
+
+[[miss]]
+bank = 14
+addr = 0x7561
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x756D
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x7572
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x7575
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x7578
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x757D
+hits = 20
+
+[[miss]]
+bank = 14
+addr = 0x7582
+hits = 20
+
+[[miss]]
+bank = 14
+addr = 0x75A3
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x75AB
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x75C3
+hits = 60
+
+[[miss]]
+bank = 14
+addr = 0x75C6
+hits = 60
+
+[[miss]]
+bank = 14
+addr = 0x75D0
+hits = 37
+
+[[miss]]
+bank = 14
+addr = 0x75E5
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x75F2
+hits = 30
+
+[[miss]]
+bank = 14
+addr = 0x75F7
+hits = 30
+
+[[miss]]
+bank = 14
+addr = 0x7609
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x760C
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x7C85
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x7CAC
+hits = 11
+
+[[miss]]
+bank = 14
+addr = 0x7CB1
+hits = 11
+
+[[miss]]
+bank = 14
+addr = 0x7CB6
+hits = 10
+
+[[miss]]
+bank = 14
+addr = 0x7CB9
+hits = 10
+
+[[miss]]
+bank = 14
+addr = 0x7CBB
+hits = 1
+
+[[miss]]
+bank = 14
+addr = 0x7CC0
+hits = 345
+
+[[miss]]
+bank = 14
+addr = 0x7CC3
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x7CC6
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x7CCC
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x7CCF
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x7CD4
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x7CD7
+hits = 3
+
+[[miss]]
+bank = 14
+addr = 0x7CDA
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x7CE7
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x7CEA
+hits = 334
+
+[[miss]]
+bank = 14
+addr = 0x7CF7
+hits = 2
+
+[[miss]]
+bank = 15
+addr = 0x4BC5
+hits = 4
+
+[[miss]]
+bank = 15
+addr = 0x4BCB
+hits = 4
+
+[[miss]]
+bank = 15
+addr = 0x6A72
+hits = 252
+
+[[miss]]
+bank = 15
+addr = 0x6A75
+hits = 252
+
+[[miss]]
+bank = 15
+addr = 0x6A79
+hits = 18
+
+[[miss]]
+bank = 15
+addr = 0x6A7E
+hits = 18
+
+[[miss]]
+bank = 15
+addr = 0x6A86
+hits = 18
 
 [[miss]]
 bank = 15
@@ -7815,6 +14940,21 @@ hits = 7
 bank = 15
 addr = 0x7800
 hits = 7
+
+[[miss]]
+bank = 16
+addr = 0x62E5
+hits = 3
+
+[[miss]]
+bank = 16
+addr = 0x62E8
+hits = 3
+
+[[miss]]
+bank = 16
+addr = 0x62ED
+hits = 612
 
 [[miss]]
 bank = 21

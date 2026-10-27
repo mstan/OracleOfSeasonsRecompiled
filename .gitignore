@@ -11,6 +11,12 @@
 !/scripts/build.ps1
 !/scripts/harvest.ps1
 !/scripts/verify_attract.ps1
+!/scripts/prepare_reference.py
+!/reference.lock.json
+!/tools/
+!/tools/*.py
+!/extras.c
+!/game_build.cmake
 
 # Reference: intentionally excluded local artifacts.
 # roms/                  copyrighted ROM image; provide your own dump
@@ -20,3 +26,10 @@
 # interp_fallbacks.log   runtime trace input to gbrecomp --harvest
 # *.exe *.obj *.o *.a    native build artifacts
 # imgui.ini keybinds.ini runtime UI state
+
+!/oracle_world.c
+!/oracle_world.h
+
+!/oracle_mods.c
+!/oracle_mods.h
+!/scripts/Play.ps1

@@ -1,111 +1,83 @@
-# The Legend of Zelda: Oracle of Seasons - Static Recompilation
+# The Legend of Zelda: Oracle of Seasons
 
-A static recompilation project for **The Legend of Zelda: Oracle of Seasons**
-(Game Boy Color) to native code, built on the sibling
-[`gb-recompiled`](https://github.com/mstan/gbrecompiled) engine.
+Native Game Boy Color port using the sibling `gb-recompiled` engine. Seamless
+overworld traversal and adaptive **Fit to screen** are enabled by default.
+The current build is a development playtest; the complete boss audit remains open.
 
-This repo is intentionally lean. It tracks only the files that define and
-reproduce the port: the recompiler config, the runtime-harvested dispatch seed
-manifest, build/harvest/verify scripts, and documentation. The ROM, generated C,
-build outputs, logs, saves, and verifier scratch state are not committed.
+## Build and reference source
 
-## Status
+Provide the US ROM in `roms/`. Expected CRC32 `D7E9F5D7`, SHA-1
+`BA1268290FB2B1B70505D2D7B5825FC8A4816A4B`, SHA-256 `862a51368fb30539279d336b3fe193b43876d2cb15c87a36f5da517804ab3971`.
+ROMs, generated C, captures and save data are excluded from Git.
 
-**Attract-mode coverage stop point reached.** The game builds and the current
-6000-frame attract workload has zero ROM-resident interpreter fallback sites.
-
-| Metric | Value |
-|---|---:|
-| Runtime-confirmed ROM seeds | 2147 |
-| 6000-frame attract ROM fallback sites | 0 |
-| Remaining fallback class | Runtime-copied WRAM routines around `C006`/`C00E` |
-
-The remaining WRAM fallback is not a missing static ROM function. It is runtime
-code copied into RAM by the game and handled separately from ROM dispatch
-coverage.
-
-## ROM
-
-No ROM or copyrighted game data is included. Provide your own verified US dump:
-
-```text
-roms/Legend of Zelda, The - Oracle of Seasons (U) [C][!].gbc
-```
-
-Expected identity:
-
-| Hash | Value |
-|---|---|
-| CRC32 | `D7E9F5D7` |
-| SHA-1 | `BA1268290FB2B1B70505D2D7B5825FC8A4816A4B` |
-| SHA-256 | `862A51368FB30539279D336B3FE193B43876D2CB15C87A36F5DA517804AB3971` |
-
-## Dependencies
-
-- `gb-recompiled` checked out as a sibling of this repo
-- Built `../gb-recompiled/build/bin/gbrecomp.exe`
-- Windows MSYS2 MinGW64 toolchain with CMake, Ninja, GCC/G++, and SDL2
-
-Expected layout:
-
-```text
-<workspace>/
-  gb-recompiled/
-  Oracle of Seasons/
-```
-
-## Build
-
-From this directory in PowerShell:
+The pinned [Stewmath disassembly](https://github.com/Stewmath/oracles-disasm)
+is recorded in `reference.lock.json`. `scripts/prepare_reference.py` builds it
+with WLA-DX and imports symbols, expanded source entry points and verified data
+spans. Imported code bytes must match the supplied ROM; unused padding does
+not establish executable coverage. There are 9,180 source-discovered functions.
+The engine also compiles verified copied WRAM routines and mutable JP veneers.
 
 ```powershell
-.\scripts\build.ps1
+python scripts/prepare_reference.py --source <reference-checkout> --wla-bin <wla-binaries>
+./scripts/build.ps1 -Recompiler ../gb-recompiled/build/bin/gbrecomp.exe
 ```
 
-The script regenerates `generated/` from `oracle_of_seasons.toml` and builds
-with the MSYS2 MinGW CMake/Ninja toolchain into `generated/build_mingw/`.
+Requires Python 3, PyYAML, pypng, WLA-DX, MSYS2 MinGW64 CMake/Ninja/GCC/SDL2,
+the sibling engine and its initialized shared UI/runtime dependencies.
+`-OptimizationLevel 3` is the build default; `-BuildDirectory` puts bulky output
+on a selected drive. Never edit generated C: change these sources and regenerate.
 
-## Verify Attract Coverage
+## Seamless world
 
-```powershell
-.\scripts\verify_attract.ps1
-```
+Visible neighboring rooms execute their original compiled loader, enemy and
+interaction code in isolated guest instances. They retain room terrain, actors,
+graphics and local scripts. The primary machine owns Link, equipment, progress,
+audio and native saves. Crossing an ordinary geographic border runs the original
+primary room-entry logic without presenting its scrolling frames, then adopts
+the live neighboring actors. This retains music and story-entry side effects.
+Player item objects travel with the player; their attacks must not be duplicated
+at unchanged coordinates in speculative neighbors.
 
-The verifier copies the built executable into `.coverage-run/`, clears known
-fallback logs, runs a 6000-frame benchmark attract window, and fails if any
-fallback address is in ROM space (`addr < 0x8000`).
+The compositor uses original tile, palette and sprite data, with the HUD centered
+at its native readable size. Fit follows the current window aspect; fixed 16:9,
+21:9 and 32:9 choices are available under Mods. Menus, dialog, interior warps,
+cutscenes and nongeographic maze transitions use native presentation. Neighbors
+freeze during modal states. Native save data is separate from disposable states;
+room caches participate in current-build save/load and rewind.
 
-If a future run exposes ROM fallback, fold the runtime-confirmed sites back into
-the manifest and rebuild:
+The sampled handoff gate passed actual border crossings, menu open/freeze/close,
+physical house entry and exit, exact state/pixel roundtrip, deterministic replay,
+rewind, and real SDL/ANGLE window resizing through 32:9. Qualified paths have zero
+primary and neighbor interpreter fallback. This does not establish complete game
+coverage. Remaining work includes cross-border weapon/enemy interaction, companion
+and scripted-event cases, actual rod/era transitions, death/retry and the remaining
+boss/miniboss/linked finale checks. Early builds may pause briefly while preparing
+new neighboring rooms or committing an original room-entry transition.
 
-```powershell
-.\scripts\harvest.ps1 -LogPath ".coverage-run\interp_fallbacks.log"
-.\scripts\build.ps1
-.\scripts\verify_attract.ps1
-```
+## Playtest and diagnostics
 
-Runtime fallback logs are zero-false-positive seed sources: every harvested ROM
-address has actually executed as an opcode. `dispatch_misses.toml` is
-auto-ingested by the recompiler when it sits next to the TOML config.
+The prepared build contains `Play.cmd` / `Play.ps1`, four current-build locations,
+a local Pass/Fail/Deferred notebook, infinite-health/weak-enemy controls and normal
+window/audio defaults. These fixtures bypass opening-story control locks and grant
+a sword/shield; they are independent of user saves and do not prove story progress.
+Use Resume in the selector, then the game window. Arrows move, Z/X are A/B,
+Enter is Start, Right Shift is Select, Esc opens settings, F5/F8 save/load.
 
-## What's In This Repo
+The normal TCP debug server supports native warp requests (`oracle_teleport`),
+player positioning, enemy inspection/damage, game/modal state and world state.
+`oracle_world` reports private-neighbor fallback counts as well as rooms/ticks/
+handoffs/failures. `oracle_world_hash` covers serialized room state.
+`window_size` exercises Fit without moving or activating the desktop window.
+Use `GBRECOMP_DEBUG_PORT` and isolated `GBRECOMP_STATE_DIR` per instance.
 
-| Path | Purpose |
-|---|---|
-| `oracle_of_seasons.toml` | ROM identity, generated output path, runtime path, analyzer options |
-| `dispatch_misses.toml` | Runtime-confirmed ROM entry seeds for static dispatch coverage |
-| `scripts/build.ps1` | Regenerate and build the native executable |
-| `scripts/harvest.ps1` | Fold an interpreter fallback log into the seed manifest |
-| `scripts/verify_attract.ps1` | Reproduce the 6000-frame attract coverage check |
-| `.gitignore` | Whitelist model that excludes ROMs and generated artifacts |
+Reproducible tools in `tools/`: `qualify_handoff.py`, `qualify_world_areas.py`,
+`qualify_world_portal.py`, `qualify_world_state.py`, `measure_world.py`,
+`generate_encounters.py`, `qualify_encounters.py`, `prepare_playtest.py`.
+Each uses TCP input/observations/screenshots and records results in its explicit
+`--out` directory. Automated runs are muted; owner playtests use normal audio.
+Review individual failures and prerequisite bypasses before counting a check.
 
-## Rules
-
-- Do not commit ROMs or generated C.
-- Do not edit generated C; fix config or engine behavior and regenerate.
-- Treat new ROM fallback sites as harvest input, not as guessed static entries.
-
-## Legal
-
-This project does not include Nintendo copyrighted material. You must supply
-your own legally obtained Oracle of Seasons ROM dump to build and run it.
+Central tracking: `beads-erwo.6.1` (native/boss audit),
+`beads-erwo.6.2` (seamless), `beads-erwo.1.16` (framework),
+related to optimization campaign `beads-2wy8.1`. Evidence and frozen A/B binaries
+are retained outside delivery folders under `G:/Temp/Codex/oracles-20261027`.

@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/Stewmath/oracles-disasm.git",
+  "commit": "21c924afdc8a13225e849214479d5113da2ec226",
+  "game": "seasons",
+  "exclude": "ages",
+  "rom_sha256": "862a51368fb30539279d336b3fe193b43876d2cb15c87a36f5da517804ab3971",
+  "wla_repository": "https://github.com/vhelin/wla-dx.git",
+  "wla_commit": "89a90a56be5c2b8cf19a9afa3e1b32384ddb1a97"
+}

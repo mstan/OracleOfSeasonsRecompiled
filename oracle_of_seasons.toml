@@ -6,9 +6,21 @@ output_dir = "generated"
 runtime_dir = "../../gb-recompiled/runtime"
 valid_crcs = [0xD7E9F5D7]
 output_prefix = "Oracle_of_Seasons"
+symbols = "reference/disassembly.sym"
+annotations = "reference/disassembly.annotations"
 
 [options]
 aggressive_scan = false
 emit_comments = true
 # Runtime-confirmed ROM misses are auto-ingested from the sibling
 # dispatch_misses.toml. Refresh it with scripts/harvest.ps1 after coverage runs.
+
+[[imm_override]]
+bank = 1
+addr = 0x4125
+note = "Seamless overworld: native vertical low boundary is the room edge"
+
+[[imm_override]]
+bank = 1
+addr = 0x4132
+note = "Seamless overworld: native horizontal low boundary is the room edge"
