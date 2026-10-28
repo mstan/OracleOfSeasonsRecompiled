@@ -14,7 +14,7 @@ The pinned [Stewmath disassembly](https://github.com/Stewmath/oracles-disasm)
 is recorded in `reference.lock.json`. `scripts/prepare_reference.py` builds it
 with WLA-DX and imports symbols, expanded source entry points and verified data
 spans. Imported code bytes must match the supplied ROM; unused padding does
-not establish executable coverage. There are 9,180 source-discovered functions.
+not establish executable coverage. There are 9,983 source-discovered functions.
 The engine also compiles verified copied WRAM routines and mutable JP veneers.
 
 ```powershell
@@ -49,8 +49,8 @@ walkable edge cells form a connected building; native door collision masks do
 not join unrelated rooms. Connected interiors use the same native seam handoff
 and continuous camera as outdoors. The two-part Ages village house spans 320 pixels. Additional interior actors are
 visible beyond the native 160-pixel camera. Vertical scrolling remains native.
-Entrances and exits retain the last complete wide scene while the original loader
-switches room identity and assets, during its source-defined loading state. Save/quit releases cached gameplay
+Entrances and exits present the native blank/reveal while the original loader
+switches room identity and assets. Save/quit releases cached gameplay
 so the native title and file menus remain visible. Dialog
 and palette fades retain the wide canvas. Neighbors freeze during modal states;
 nongeographic maze transitions keep their original gameplay logic. Native save data is separate from disposable states;
@@ -114,3 +114,35 @@ The tracked `scripts/Play.ps1` is the portable playtest selector. `-InitialCase`
 selects a prepared setup; `-ResumeState` restores a private current-build checkpoint
 without adding it to the public fixture list or release archive. After owner-reported
 fixes, the agent closes and reopens both games for the owner, with normal audio.
+
+## Full overworld atlases
+
+[Spring](docs/assets/seamless-atlas-spring.png),
+[summer](docs/assets/seamless-atlas-summer.png),
+[autumn](docs/assets/seamless-atlas-autumn.png) and
+[winter](docs/assets/seamless-atlas-winter.png) each cover all 256 room slots
+at 2560 by 2048 pixels. [Compare the four seasons](docs/assets/seamless-atlas-seasons-overview.png).
+[Subrosia](docs/assets/seamless-atlas-subrosia.png) covers 88 rooms at
+1760 by 1024 pixels. These are captures from the compiled game's native room
+loader, reconstructed from its metatiles, VRAM, palettes and sprite data.
+Link and the screen-space season indicator are excluded from individual rooms.
+All five complete captures ran with strict native execution and no fallback.
+
+Natzu uses Ricky's landscape consistently across panels; fixed regional tilesets
+retain the native loader's selection. Story flags remain those of the isolated
+input fixture. Room DA uses spawn 11 to avoid immediately entering its automatic
+indoor warp. The raw room grid includes original placeholder layouts.
+[Provenance](docs/assets/atlas-provenance.json) records image hashes, binary
+identities and fixture prerequisites. This is visual room coverage; it does
+not establish every room's mechanics or simultaneous full-world simulation.
+
+With Pillow installed and the reference prepared, reproduce from a current-build
+fixture using `python tools/render_atlas.py --game . --exe "<build>/Oracle_of_Seasons.exe" --state "<playtest>/fixtures/0.state" --out "<capture-output>" --cache "<room-cache>"`.
+Use `--world seasons-summer` or another panel name to select worlds. The tool
+checkpoints each room and row for interrupted-run recovery. Cache hits retain
+the original producing binary's identity; use a new cache after behavior changes.
+
+The atlas sweep exposed nested and ROM-variant WLA label discovery omissions.
+The importer now resolves the original scoped labels; preparation explicitly
+selects ROM_SEASONS and excludes ROM_AGES. Regeneration covers 9,983 verified
+source function entries, including the formerly missing Onox-barrier cutscene path.

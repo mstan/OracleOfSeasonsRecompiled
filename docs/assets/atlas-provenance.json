@@ -1,0 +1,187 @@
+{
+  "scope": "native full-map atlas, not simultaneous simulation or gameplay completion",
+  "engine_commit": "5db70a96db3a873450a1bc30cd821c427dc9d0a9",
+  "worlds": [
+    {
+      "world": "spring",
+      "file": "seamless-atlas-spring.png",
+      "dimensions": [
+        2560,
+        2048
+      ],
+      "rooms": 256,
+      "sha256": "2b8180088284744c76329eafabcd4fb7856e3d82b0493b3f905e52a71e6796e4",
+      "producer_exe_sha256s": [
+        "9b20f06c8fd262938e5b73eb5e90f77da2af88246046c3cfe773ff16f1e32958"
+      ],
+      "session": "G:\\Temp\\Codex\\oracles-20261027\\atlas-seasons-spring-final",
+      "prerequisites": {
+        "story_flags": "unchanged from exact input fixture",
+        "fixture_global_flags_hex": "00040000020401000000000000000000",
+        "fixture_companion": 11,
+        "atlas_companion": 11,
+        "seasons_natzu_modifier": 1,
+        "seasonal_warp_preserve_bit": 64,
+        "warp_transition": 132,
+        "warp_position": 85,
+        "source_fixed_tilesets": "unchanged",
+        "world_hook": false,
+        "native_view": true,
+        "settle_initial_frames": 64,
+        "settle_retry_frames": 8,
+        "settle_retries": 20,
+        "asset_scroll_modes": [
+          0,
+          1
+        ],
+        "rendering": "native VRAM/metatiles/palettes/OAM; exclude Link and season-info overlay"
+      },
+      "input_fixture_sha256": "dd0f903bc3ceaaee290b680e474bfac15f09a45abd76b8b4e2425bd36ba81f38"
+    },
+    {
+      "world": "summer",
+      "file": "seamless-atlas-summer.png",
+      "dimensions": [
+        2560,
+        2048
+      ],
+      "rooms": 256,
+      "sha256": "ed70cad0695def17210a0c11d726bdfe4f132ad77f2e33452c45aac344dcb3ec",
+      "producer_exe_sha256s": [
+        "9b20f06c8fd262938e5b73eb5e90f77da2af88246046c3cfe773ff16f1e32958"
+      ],
+      "session": "G:\\Temp\\Codex\\oracles-20261027\\atlas-seasons-summer-final",
+      "prerequisites": {
+        "story_flags": "unchanged from exact input fixture",
+        "fixture_global_flags_hex": "00040000020401000000000000000000",
+        "fixture_companion": 11,
+        "atlas_companion": 11,
+        "seasons_natzu_modifier": 1,
+        "seasonal_warp_preserve_bit": 64,
+        "warp_transition": 132,
+        "warp_position": 85,
+        "source_fixed_tilesets": "unchanged",
+        "world_hook": false,
+        "native_view": true,
+        "settle_initial_frames": 64,
+        "settle_retry_frames": 8,
+        "settle_retries": 20,
+        "asset_scroll_modes": [
+          0,
+          1
+        ],
+        "rendering": "native VRAM/metatiles/palettes/OAM; exclude Link and season-info overlay"
+      },
+      "input_fixture_sha256": "dd0f903bc3ceaaee290b680e474bfac15f09a45abd76b8b4e2425bd36ba81f38"
+    },
+    {
+      "world": "autumn",
+      "file": "seamless-atlas-autumn.png",
+      "dimensions": [
+        2560,
+        2048
+      ],
+      "rooms": 256,
+      "sha256": "824242ae84b5f0805b53ebe13b96676a6cb0ea4653081ca70af6dc8e85fc5d47",
+      "producer_exe_sha256s": [
+        "9b20f06c8fd262938e5b73eb5e90f77da2af88246046c3cfe773ff16f1e32958"
+      ],
+      "session": "G:\\Temp\\Codex\\oracles-20261027\\atlas-seasons-autumn-final",
+      "prerequisites": {
+        "story_flags": "unchanged from exact input fixture",
+        "fixture_global_flags_hex": "00040000020401000000000000000000",
+        "fixture_companion": 11,
+        "atlas_companion": 11,
+        "seasons_natzu_modifier": 1,
+        "seasonal_warp_preserve_bit": 64,
+        "warp_transition": 132,
+        "warp_position": 85,
+        "source_fixed_tilesets": "unchanged",
+        "world_hook": false,
+        "native_view": true,
+        "settle_initial_frames": 64,
+        "settle_retry_frames": 8,
+        "settle_retries": 20,
+        "asset_scroll_modes": [
+          0,
+          1
+        ],
+        "rendering": "native VRAM/metatiles/palettes/OAM; exclude Link and season-info overlay"
+      },
+      "input_fixture_sha256": "dd0f903bc3ceaaee290b680e474bfac15f09a45abd76b8b4e2425bd36ba81f38"
+    },
+    {
+      "world": "winter",
+      "file": "seamless-atlas-winter.png",
+      "dimensions": [
+        2560,
+        2048
+      ],
+      "rooms": 256,
+      "sha256": "623e3165502fb4bf9a92a8383a585a8c3af099e27cd3853b5779cd9f5e69e129",
+      "producer_exe_sha256s": [
+        "9b20f06c8fd262938e5b73eb5e90f77da2af88246046c3cfe773ff16f1e32958"
+      ],
+      "session": "G:\\Temp\\Codex\\oracles-20261027\\atlas-seasons-winter-final",
+      "prerequisites": {
+        "story_flags": "unchanged from exact input fixture",
+        "fixture_global_flags_hex": "00040000020401000000000000000000",
+        "fixture_companion": 11,
+        "atlas_companion": 11,
+        "seasons_natzu_modifier": 1,
+        "seasonal_warp_preserve_bit": 64,
+        "warp_transition": 132,
+        "warp_position": 85,
+        "source_fixed_tilesets": "unchanged",
+        "world_hook": false,
+        "native_view": true,
+        "settle_initial_frames": 64,
+        "settle_retry_frames": 8,
+        "settle_retries": 20,
+        "asset_scroll_modes": [
+          0,
+          1
+        ],
+        "rendering": "native VRAM/metatiles/palettes/OAM; exclude Link and season-info overlay"
+      },
+      "input_fixture_sha256": "dd0f903bc3ceaaee290b680e474bfac15f09a45abd76b8b4e2425bd36ba81f38"
+    },
+    {
+      "world": "subrosia",
+      "file": "seamless-atlas-subrosia.png",
+      "dimensions": [
+        1760,
+        1024
+      ],
+      "rooms": 88,
+      "sha256": "2be4bc6355654171688f4be2cf7e13017029a17703e909682c362a3d68dd5689",
+      "producer_exe_sha256s": [
+        "9b20f06c8fd262938e5b73eb5e90f77da2af88246046c3cfe773ff16f1e32958"
+      ],
+      "session": "G:\\Temp\\Codex\\oracles-20261027\\atlas-seasons-subrosia",
+      "prerequisites": {
+        "story_flags": "unchanged from exact input fixture",
+        "fixture_global_flags_hex": "00040000020401000000000000000000",
+        "fixture_companion": 11,
+        "atlas_companion": 11,
+        "seasons_natzu_modifier": 1,
+        "seasonal_warp_preserve_bit": 64,
+        "warp_transition": 132,
+        "warp_position": 85,
+        "source_fixed_tilesets": "unchanged",
+        "world_hook": false,
+        "native_view": true,
+        "settle_initial_frames": 64,
+        "settle_retry_frames": 8,
+        "settle_retries": 20,
+        "asset_scroll_modes": [
+          0,
+          1
+        ],
+        "rendering": "native VRAM/metatiles/palettes/OAM; exclude Link and season-info overlay"
+      },
+      "input_fixture_sha256": "dd0f903bc3ceaaee290b680e474bfac15f09a45abd76b8b4e2425bd36ba81f38"
+    }
+  ],
+  "reference_commit": "21c924afdc8a13225e849214479d5113da2ec226"
+}

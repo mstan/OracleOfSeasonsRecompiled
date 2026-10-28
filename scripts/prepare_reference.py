@@ -47,7 +47,9 @@ def main():
     importer = game.parent / 'gb-recompiled/tools/import_wla_disassembly.py'
     command = [sys.executable, str(importer), '--source', str(source), '--symbols', str(source / (lock['game'] + '.sym')),
                '--reference-rom', str(source / (lock['game'] + '.gbc')), '--rom', str(roms[0]),
-               '--out', str(game / 'reference'), '--exclude', lock['exclude']]
+               '--out', str(game / 'reference'), '--exclude', lock['exclude'],
+               '--define', 'ROM_'+lock['game'].upper(),
+               '--undefine', 'ROM_'+('SEASONS' if lock['game']=='ages' else 'AGES')]
     for i in range(1, 7):
         command.extend(['--data-section', 'AudioData' + str(i)])
     subprocess.run(command, check=True)

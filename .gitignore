@@ -32,4 +32,13 @@
 
 !/oracle_mods.c
 !/oracle_mods.h
+!/docs/
+!/docs/assets/
+!/docs/assets/seamless-atlas-spring.png
+!/docs/assets/seamless-atlas-summer.png
+!/docs/assets/seamless-atlas-autumn.png
+!/docs/assets/seamless-atlas-winter.png
+!/docs/assets/seamless-atlas-subrosia.png
+!/docs/assets/seamless-atlas-seasons-overview.png
+!/docs/assets/atlas-provenance.json
 !/scripts/Play.ps1
