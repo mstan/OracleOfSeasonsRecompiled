@@ -23,6 +23,34 @@ with Session(a.game,a.exe,a.out,strict=True,benchmark=True) as s:
         path=s.out/(name+'.png')
         shot=s.call('screenshot',path=str(path),recompose=1)
         return Image.open(path).convert('RGB'),s.call('oracle_view'),shot
+    def check_room_void(name, room_width):
+        # Compare complete output pixels, including actors, with the expected
+        # source room bounds. Resizing must not change the room's own pixels.
+        reference=None
+        snapshot=s.out/(name+'-void.state')
+        s.call('save_state',path=str(snapshot))
+        for width in [256,336,512]:
+            s.call('load_state',path=str(snapshot))
+            s.call('oracle_world',width=width)
+            step()
+            image,view,shot=capture(f'{name}-void-{width}')
+            assert shot['width']==width,shot
+            assert view['presentation']=='interior' and view['room_width']==room_width,view
+            left=(width-room_width)//2
+            outside=[image.getpixel((x,y)) for y in range(16,144)
+                     for x in list(range(left))+list(range(left+room_width,width))]
+            errors=sum(p!=(0,0,0) for p in outside)
+            inside=image.crop((left,16,left+room_width,144)).tobytes()
+            same=reference is None or reference==inside
+            reference=inside
+            report.setdefault('interior_void',[]).append(dict(room=name,width=width,
+                room_width=room_width,outside_pixels=len(outside),nonblack_pixels=errors,
+                room_pixels_unchanged=same))
+            assert errors==0 and same,report['interior_void'][-1]
+        s.call('load_state',path=str(snapshot))
+        s.call('oracle_world',width=256)
+        step()
+        return capture(name+'-void-restored')
     def load(index=0,width=256):
         s.call('pause');s.call('set_input',buttons='-')
         s.call('load_state',path=str(a.fixtures/f'{index}.state'))
@@ -95,6 +123,7 @@ with Session(a.game,a.exe,a.out,strict=True,benchmark=True) as s:
     report['entrance_attempts']=attempts
     row['entered']=s.call('oracle_state');assert row['entered']['group']>=2,row
     _,row['inside'],_=capture('house-inside')
+    check_room_void('house',160)
     s.call('save_state',path=str(s.out/'house.state'))
     s.call('continue');s.dismiss_dialogue();s.call('pause');s.call('press',buttons='D',frames=100)
     row['exit_frames']=[]
@@ -116,6 +145,7 @@ with Session(a.game,a.exe,a.out,strict=True,benchmark=True) as s:
     assert view['presentation']=='interior' and view['room_width']==240,view
     # A wide camera exposes both sides of the full 240px layout simultaneously.
     assert view['camera_x']==-8 and len(set(image.get_flattened_data()))>10,view
+    image,view,_=check_room_void('large-interior',240)
     s.call('save_state',path=str(s.out/'large.state'))
     before=s.call('oracle_world_hash')['hash'];before_pixels=image.tobytes()
     s.call('load_state',path=str(s.out/'large.state'))

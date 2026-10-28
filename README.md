@@ -44,7 +44,7 @@ The compositor uses original tile, palette and sprite data, with the HUD centere
 at its native readable size. Fit follows the current window aspect; fixed 16:9,
 21:9 and 32:9 choices are available under Mods. Menus keep a full-width panel with readable native controls and extended borders.
 Interiors render their full horizontal room layout (160 or 240 physical pixels),
-with room walls continuing into unused side space. Additional interior actors are
+with black void beyond the actual room boundaries. Additional interior actors are
 visible beyond the native 160-pixel camera. Vertical scrolling remains native.
 Entrances and exits retain the last complete wide scene while the original loader
 switches room identity and assets, during its source-defined loading state. Save/quit releases cached gameplay

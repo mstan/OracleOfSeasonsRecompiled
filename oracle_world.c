@@ -405,11 +405,8 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
         cy=clamp(active->camera_y,0,rh-128);
         for(int y=16;y<144;y++)for(int x=0;x<width;x++){
             int lx=cx+x,ly=cy+y-16;
-            /* Continue boundary wall tiles beyond the real room, instead of
-             * boxing the whole interior into a native-width black rectangle. */
-            if(lx<0)lx=(lx%16+16)%16;
-            else if(lx>=rw)lx=rw-16+(lx%16);
-            terrain(active,out,width,x,y,lx,ly);
+            if(lx<0 || lx>=rw || ly<0 || ly>=rh)out[y*width+x]=0xff000000u;
+            else terrain(active,out,width,x,y,lx,ly);
         }
         room_sprites(active,out,width,-cx+active->camera_x,16-cy+active->camera_y);
         int native_bounds[]={active->camera_x-cx,16+active->camera_y-cy,
@@ -441,7 +438,15 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
     }
     view_camera_x=cx;view_camera_y=cy;
     if(!room_ready(c) && !get(c,OS_wTextIsActive))presentation="transition";
-    scene_fade(c,active,out,width);hud(out,width,native);
+    scene_fade(c,active,out,width);
+    if(local_scene(active)){
+        int rw=saved(active,OS_wRoomWidth)*8,rh=saved(active,OS_wRoomHeight)*8;
+        /* Clip actors and palette fades too: nothing outside the actual room
+         * belongs to this interior. HUD and dialog still span the canvas. */
+        for(int y=16;y<144;y++)for(int x=0;x<width;x++)
+            if(cx+x<0 || cx+x>=rw || cy+y-16<0 || cy+y-16>=rh)out[y*width+x]=0xff000000u;
+    }
+    hud(out,width,native);
     if(get(c,OS_wTextIsActive)){presentation="dialog";panel(out,width,native,96,144);}
     return 1;
 }
