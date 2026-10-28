@@ -1,10 +1,15 @@
-param([switch]$SmokeTest)
+param([switch]$SmokeTest, [string]$ResumeState, [ValidateRange(0,63)][int]$InitialCase=0)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 $root = $PSScriptRoot
 $info = Get-Content -LiteralPath (Join-Path $root 'playtest.json') -Raw | ConvertFrom-Json
 $cases = Get-Content -LiteralPath (Join-Path $root 'fixtures/scenarios.json') -Raw | ConvertFrom-Json
+if($ResumeState) {
+    if(!(Test-Path -LiteralPath $ResumeState)){throw 'Resume snapshot is missing.'}
+    $cases=@($cases)+[pscustomobject]@{name='Resume previous playtest';path=$ResumeState}
+    $InitialCase=$cases.Count-1
+}
 $script:connection = $null
 $script:reader = $null
 $script:writer = $null
@@ -26,7 +31,8 @@ function Call-Game([string]$Command, [hashtable]$Arguments = @{}) {
 function Load-Case {
     $case=$cases[$select.SelectedIndex]
     $null=Call-Game 'pause'
-    $null=Call-Game 'load_state' @{path=(Join-Path $root ('fixtures/'+$case.file))}
+    $statePath=if($case.path){$case.path}else{Join-Path $root ('fixtures/'+$case.file)}
+    $null=Call-Game 'load_state' @{path=$statePath}
     $null=Call-Game 'oracle_world' @{width=-1}
     $null=Call-Game 'oracle_cheats' @{invulnerable=[int]$cheats.Checked;weak_enemies=[int]$cheats.Checked}
     $null=Call-Game 'step' @{count=1}
@@ -39,10 +45,11 @@ $form.ClientSize=New-Object Drawing.Size(510,400)
 $form.StartPosition='CenterScreen'
 $form.FormBorderStyle='FixedDialog'
 $form.MaximizeBox=$false
+$form.ShowInTaskbar=$true
 $select=New-Object Windows.Forms.ComboBox
 $select.SetBounds(15,15,480,30);$select.DropDownStyle='DropDownList'
 foreach($case in $cases){$null=$select.Items.Add($case.name)}
-$select.SelectedIndex=0;$form.Controls.Add($select)
+$select.SelectedIndex=[Math]::Min($InitialCase,$cases.Count-1);$form.Controls.Add($select)
 $cheats=New-Object Windows.Forms.CheckBox
 $cheats.Text='Infinite health and weak enemies';$cheats.Checked=$true
 $cheats.SetBounds(15,52,440,24);$form.Controls.Add($cheats)
@@ -112,7 +119,7 @@ $startGame={
         Load-Case
     }catch{$status.Text=$_.Exception.Message;if($SmokeTest){throw}}
 }
-$form.Add_Shown({& $startGame})
+$form.Add_Shown({& $startGame;if(!$SmokeTest){$form.Activate()}})
 $form.Add_FormClosed({if($script:connection){$script:connection.Close()}})
 if($SmokeTest){
     try {

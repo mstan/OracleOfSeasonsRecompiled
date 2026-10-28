@@ -14,6 +14,8 @@ cases=([(0,0x56,'Present village: doors and menus'),(0,0x88,'Present field: bord
         (1,0x22,'Subrosia north: borders'),(1,0x57,'Subrosia south: borders')])
 cases.append((2 if ages else 3, 0x0e if ages else 0x80,
               'East-side house: viewport, menu and exit'))
+cases.append((3,0xf8,'Two-part village house: seamless interior') if ages else
+             (5,0x0a,'Fairy fountain: dialogue and return'))
 result=[]
 with Session(a.game,a.exe,a.out,strict=True,benchmark=True) as s:
     for index,(group,room,name) in enumerate(cases):
@@ -28,7 +30,8 @@ with Session(a.game,a.exe,a.out,strict=True,benchmark=True) as s:
                     ('wInventoryA',5),('wInventoryB',3)]:s.poke(k,v)
         treasure=s.peek('wObtainedTreasureFlags')[0];s.poke('wObtainedTreasureFlags',treasure|0x28)
         s.call('oracle_cheats',invulnerable=1,weak_enemies=1)
-        s.call('oracle_teleport',group=group,room=room,x=80,y=72)
+        x,y=(80,88) if ages and (group,room)==(3,0xf8) else (120,104) if not ages and (group,room)==(5,0x0a) else (80,72)
+        s.call('oracle_teleport',group=group,room=room,x=x,y=y)
         s.advance(180);s.dismiss_dialogue();s.wait_playable();s.advance(12)
         state=s.call('oracle_state');world=s.call('oracle_world')
         assert state['group']==group and state['room']==room and state['link']['state']==1,(name,state)

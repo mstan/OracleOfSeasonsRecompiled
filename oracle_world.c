@@ -31,11 +31,13 @@ static GBContext *main_ctx, *scratch;
 static int simulating, enabled=1, native_view;
 static uint32_t progress_hash;
 static uint8_t priority[GB_CUSTOM_FRAME_SIZE], opaque[GB_CUSTOM_FRAME_SIZE];
+static int local_scene(const Room *r);
+static unsigned saved(const Room *r,unsigned a);
 static unsigned get(const GBContext *c,unsigned a){return c->wram[a-0xc000];}
 static void put(GBContext *c,unsigned a,unsigned v){c->wram[a-0xc000]=(uint8_t)v;}
 static int clamp(int n,int lo,int hi){return n<lo?lo:n>hi?hi:n;}
-static int world_width(unsigned group){return OS_AGES?OS_OVERWORLD_WIDTH:group==1?11:OS_OVERWORLD_WIDTH;}
-static int world_height(unsigned group){return OS_AGES?OS_OVERWORLD_HEIGHT:group==1?8:OS_OVERWORLD_HEIGHT;}
+static int world_width(unsigned group){return group>=2?16:OS_AGES?OS_OVERWORLD_WIDTH:group==1?11:OS_OVERWORLD_WIDTH;}
+static int world_height(unsigned group){return group>=2?16:OS_AGES?OS_OVERWORLD_HEIGHT:group==1?8:OS_OVERWORLD_HEIGHT;}
 static void camera(GBContext *c,int width,int *x,int *y){
     int room=get(c,OS_wActiveRoom),group=get(c,OS_wActiveGroup),extent=world_width(group)*160;
     *x=(room&15)*160+(int)get(c,OS_w1Link_xh)-width/2;
@@ -44,9 +46,8 @@ static void camera(GBContext *c,int width,int *x,int *y){
     *y=clamp(*y,0,world_height(group)*128-128);
 }
 static int supported(GBContext *c){
-    unsigned flags=get(c,OS_wTilesetFlags);
-    return get(c,OS_wThreadStateBuffer+14)==2 && get(c,OS_wActiveGroup)<(OS_AGES?4:2) &&
-        !get(c,OS_wRoomIsLarge) && !(flags&0x3c) &&
+    return get(c,OS_wThreadStateBuffer+14)==2 && get(c,OS_wActiveGroup)<4 &&
+        !get(c,OS_wRoomIsLarge) &&
         get(c,OS_wRoomWidth)==20 && get(c,OS_wRoomHeight)==16;
 }
 static int ordinary(GBContext *c){
@@ -57,7 +58,7 @@ static int ordinary(GBContext *c){
 }
 static int room_ready(GBContext *c){
     return get(c,OS_wThreadStateBuffer+14)==2 && get(c,OS_wThreadStateBuffer+15)==1 &&
-        !get(c,OS_wOpenedMenuType) && !get(c,OS_wTextIsActive) && !get(c,OS_wWarpTransition2) &&
+        !get(c,OS_wOpenedMenuType) && !get(c,OS_wWarpTransition2) &&
         (get(c,OS_wScrollMode)&0x7f)==1 && get(c,OS_wScreenTransitionState)==2 &&
         (get(c,OS_wRoomWidth)==20 || get(c,OS_wRoomWidth)==30) &&
         (get(c,OS_wRoomHeight)==16 || get(c,OS_wRoomHeight)==22);
@@ -189,6 +190,63 @@ static void tick(Room *r){
     if(get(scratch,OS_wActiveGroup)!=r->group || get(scratch,OS_wActiveRoom)!=r->room)return;
     capture(r,scratch);r->ticks++;w.ticks++;
 }
+static int neighbor(unsigned room,unsigned dir){
+    int x=room&15,y=room>>4;
+    if(dir==0)y--;if(dir==1)x++;if(dir==2)y++;if(dir==3)x--;
+    return x<0||x>=16||y<0||y>=16?-1:y*16+x;
+}
+static int indoor_small(const Room *r){
+    return local_scene(r) && saved(r,OS_wRoomWidth)==20 && saved(r,OS_wRoomHeight)==16;
+}
+static int edge_index(unsigned dir,int i){return dir==0?i:dir==1?i*16+9:dir==2?112+i:i*16;}
+static int edge_open(const Room *r,unsigned dir){
+    int n=(dir&1)?8:10;
+    for(int i=1;i<n-1;i++)if(!r->ram[OS_wRoomCollisions-0xc000+edge_index(dir,i)])return 1;
+    return 0;
+}
+static int joined(const Room *a,const Room *b,unsigned dir){
+    if(!a||!b||a->group!=b->group||!indoor_small(a)||!indoor_small(b))return 0;
+    int n=(dir&1)?8:10;
+    /* Only ordinary walkable edge cells connect rooms. Door/warp collision
+     * masks (including 0x0a/0x05 door halves) are not geometric passages. */
+    for(int i=1;i<n-1;i++)
+        if(!a->ram[OS_wRoomCollisions-0xc000+edge_index(dir,i)] &&
+           !b->ram[OS_wRoomCollisions-0xc000+edge_index(dir^2,i)])return 1;
+    return 0;
+}
+static int component(const Room *active,uint8_t *members,int *bounds){
+    memset(members,0,CACHE);members[active-w.rooms]=1;
+    int count=1,changed=1;
+    while(changed){changed=0;
+        for(int i=0;i<CACHE;i++)if(members[i])for(unsigned d=0;d<4;d++){
+            int nr=neighbor(w.rooms[i].room,d);if(nr<0)continue;
+            Room *r=find(active->group,nr);
+            if(r && !members[r-w.rooms] && joined(&w.rooms[i],r,d)){
+                members[r-w.rooms]=1;count++;changed=1;
+            }
+        }
+    }
+    bounds[0]=bounds[1]=4096;bounds[2]=bounds[3]=0;
+    for(int i=0;i<CACHE;i++)if(members[i]){
+        int x=(w.rooms[i].room&15)*160,y=(w.rooms[i].room>>4)*128;
+        if(x<bounds[0])bounds[0]=x;if(y<bounds[1])bounds[1]=y;
+        if(x+160>bounds[2])bounds[2]=x+160;if(y+128>bounds[3])bounds[3]=y+128;
+    }
+    return count;
+}
+static void prepare_indoor(Room *active){
+    Room *queue[CACHE];uint8_t seen[CACHE]={0};int count=1;
+    queue[0]=active;seen[active-w.rooms]=1;
+    for(int i=0;i<count;i++)for(unsigned d=0;d<4;d++){
+        Room *from=queue[i];int nr=neighbor(from->room,d);
+        if(nr<0 || count>=CACHE || !edge_open(from,d))continue;
+        Room *r=slot(from->group,nr);
+        if(r->valid!=1 && !initialize(r))continue;
+        if(!joined(from,r,d)||seen[r-w.rooms])continue;
+        seen[r-w.rooms]=1;if(count<CACHE)queue[count++]=r;
+    }
+    for(int i=1;i<count;i++)if(queue[i]->age!=w.frame)tick(queue[i]);
+}
 static uint8_t released_keys(GBContext *c){(void)c;return 0xff;}
 static int enter(GBContext *c,Room *dest,unsigned direction){
     /* Run the actual primary-machine transition without presenting its
@@ -266,7 +324,8 @@ static unsigned pixel(const Room *r,unsigned tile,unsigned attr,int x,int y,int 
 }
 static const char *presentation="native";
 static unsigned drawn_link;
-static int sprites_enabled=1,view_camera_x,view_camera_y;
+static unsigned drawn_hud,interior_rooms,scene_width;
+static int sprites_enabled=1,hud_enabled=1,view_camera_x,view_camera_y;
 static unsigned saved(const Room *r,unsigned a){return r->ram[a-0xc000];}
 static void hud(uint32_t *out,int width,const uint32_t *native){
     for(int y=0;y<16;y++){
@@ -320,6 +379,28 @@ static void sprite(const Room *r,uint32_t *out,int width,int sx,int sy,unsigned 
 }
 static void room_sprites(const Room *r,uint32_t *out,int width,int ox,int oy){
     if(!sprites_enabled)return;
+    /* Native OAM is bounded by the 160x128 camera, with at most one tile of
+     * overhang. Guard rooms outside that rectangle cannot contribute pixels. */
+    if(ox-8>=width || ox+168<=0 || oy-16>=144 || oy+144<=16)return;
+    uint8_t overlay_tiles[512]={0};
+    for(int page=0;page<16;page++){
+        unsigned base=0x1040+page*0x100;
+        /* Source INTERAC_ERA_OR_SEASON_INFO (e0) uses screen coordinates.
+         * Remove its tiles from every cached world OAM list, then draw the
+         * primary interaction once relative to the HUD. */
+        if(!r->ram[base] || r->ram[base+1]!=0xe0)continue;
+        unsigned pointer=r->ram[base+0x1e]|(r->ram[base+0x1f]<<8);
+        size_t at=(OS_BASE_OAM_DATA_BANK+(pointer>>14))*0x4000u+(pointer&0x3fff);
+        if(at>=main_ctx->rom_size)continue;
+        unsigned count=main_ctx->rom[at++];
+        if(count>40 || at+count*4>main_ctx->rom_size)continue;
+        for(unsigned i=0;i<count;i++){
+            unsigned tile=(r->ram[base+0x1d]+main_ctx->rom[at+i*4+2])&255;
+            unsigned attr=r->ram[base+0x1c]^main_ctx->rom[at+i*4+3];
+            if(r->lcdc&4)tile&=0xfe;
+            unsigned key=tile*16+(attr&15);overlay_tiles[key/8]|=1u<<(key&7);
+        }
+    }
     for(int slot=39;slot>=0;slot--){
         unsigned a=slot*4,tile=r->oam[a+2],attr=r->oam[a+3];
         int height=(r->lcdc&4)?16:8;
@@ -327,6 +408,8 @@ static void room_sprites(const Room *r,uint32_t *out,int width,int ox,int oy){
         /* bank6.loadLinkAndCompanionAnimationFrame_body reserves bank-one
          * tiles 70-7f for Link. A room cache never owns that moving sprite. */
         if((attr&8) && tile>=0x70 && tile<0x80)continue;
+        unsigned key=((r->lcdc&4)?tile&0xfe:tile)*16+(attr&15);
+        if(overlay_tiles[key/8]&(1u<<(key&7)))continue;
         sprite(r,out,width,ox+(int)r->oam[a+1]-8,oy+(int)r->oam[a]-32,tile,attr,NULL);
     }
 }
@@ -380,7 +463,7 @@ static void scene_fade(GBContext *c,const Room *active,uint32_t *out,int width){
     }
 }
 static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
-    presentation="native";drawn_link=0;
+    presentation="native";drawn_link=drawn_hud=interior_rooms=scene_width=0;
     if(c!=main_ctx || native_view || !enabled ||
         (get(c,OS_wThreadStateBuffer+14)!=2 &&
          (get(c,OS_wThreadStateBuffer+14)!=1 || !w.live)))return 0;
@@ -394,10 +477,27 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
     int uniform=1;for(int i=1;i<160*144;i++)if(native[i]!=native[0]){uniform=0;break;}
     if(uniform){presentation="fade";for(int i=0;i<width*144;i++)out[i]=native[0];return 1;}
     memset(priority,0,width*144);memset(opaque,0,width*144);
-    int cx,cy;
-    if(local_scene(active)){
+    int cx,cy,bounds[4],joined_count=0;uint8_t members[CACHE]={0};
+    if(indoor_small(active))joined_count=component(active,members,bounds);
+    if(joined_count>1){
+        presentation="interior";interior_rooms=joined_count;scene_width=bounds[2]-bounds[0];
+        int px=(active->room&15)*160+saved(active,OS_w1Link_xh);
+        int py=(active->room>>4)*128+saved(active,OS_w1Link_yh);
+        cx=width>=bounds[2]-bounds[0]?(bounds[0]+bounds[2]-width)/2:clamp(px-width/2,bounds[0],bounds[2]-width);
+        cy=clamp(py-64,bounds[1],bounds[3]-128);
+        for(int y=16;y<144;y++)for(int x=0;x<width;x++){
+            int wx=cx+x,wy=cy+y-16;
+            Room *r=wx>=0&&wy>=0?find(active->group,(wy/128)*16+wx/160):NULL;
+            out[y*width+x]=0xff000000u;
+            if(r && members[r-w.rooms])terrain(r,out,width,x,y,wx%160,wy%128);
+        }
+        for(int i=0;i<CACHE;i++)if(members[i])room_sprites(&w.rooms[i],out,width,
+            (w.rooms[i].room&15)*160-cx,(w.rooms[i].room>>4)*128-cy+16);
+        object_sprite(active,0xd000,out,width,(active->room&15)*160-cx,(active->room>>4)*128-cy+16,NULL);
+    }else if(local_scene(active)){
         presentation="interior";
         int rw=saved(active,OS_wRoomWidth)*8,rh=saved(active,OS_wRoomHeight)*8;
+        interior_rooms=1;scene_width=rw;
         if(rw<16||rw>256||rh<128||rh>256){
             presentation="loading";panel(out,width,native,16,144);hud(out,width,native);return 1;
         }
@@ -416,6 +516,7 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
         for(int p=3;p>=0;p--)for(int page=15;page>=0;page--)for(int type=3;type>=0;type--){
             unsigned a=0xd000+page*0x100+type*0x40;
             if(a==0xd000 || (saved(active,a+0x1a)&3)!=(unsigned)p)continue;
+            if(type==1 && saved(active,a+1)==0xe0)continue;
             object_sprite(active,a,out,width,-cx,16-cy,native_bounds);
         }
         object_sprite(active,0xd000,out,width,-cx,16-cy,NULL);
@@ -439,7 +540,13 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
     view_camera_x=cx;view_camera_y=cy;
     if(!room_ready(c) && !get(c,OS_wTextIsActive))presentation="transition";
     scene_fade(c,active,out,width);
-    if(local_scene(active)){
+    if(joined_count>1){
+        for(int y=16;y<144;y++)for(int x=0;x<width;x++){
+            int wx=cx+x,wy=cy+y-16;
+            Room *r=wx>=0&&wy>=0?find(active->group,(wy/128)*16+wx/160):NULL;
+            if(!r || !members[r-w.rooms])out[y*width+x]=0xff000000u;
+        }
+    }else if(local_scene(active)){
         int rw=saved(active,OS_wRoomWidth)*8,rh=saved(active,OS_wRoomHeight)*8;
         /* Clip actors and palette fades too: nothing outside the actual room
          * belongs to this interior. HUD and dialog still span the canvas. */
@@ -447,7 +554,23 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
             if(cx+x<0 || cx+x>=rw || cy+y-16<0 || cy+y-16>=rh)out[y*width+x]=0xff000000u;
     }
     hud(out,width,native);
-    if(get(c,OS_wTextIsActive)){presentation="dialog";panel(out,width,native,96,144);}
+    /* Screen overlays must not be occluded by world tile priority. */
+    memset(priority,0,width*144);memset(opaque,0,width*144);
+    if(sprites_enabled && hud_enabled)for(int page=0;page<16;page++){
+        unsigned a=0xd040+page*0x100;
+        if(saved(active,a) && saved(active,a+1)==0xe0 && (saved(active,a+0x1a)&0x80)){
+            object_sprite(active,a,out,width,(width-160)/2,16,NULL);drawn_hud=1;break;
+        }
+    }
+    if(get(c,OS_wTextIsActive)){
+        presentation="dialog";
+        /* Dialogue margins are plain background. Copy the original readable
+         * text/cursor once; never repeat its border dots or glyph fragments. */
+        for(int y=96;y<144;y++){
+            for(int x=0;x<width;x++)out[y*width+x]=0xff000000u;
+            memcpy(out+y*width+(width-160)/2,native+y*160,160*sizeof *out);
+        }
+    }
     return 1;
 }
 static uint8_t read_override(GBContext *c,uint16_t a,uint8_t value){
@@ -458,7 +581,8 @@ static uint8_t read_override(GBContext *c,uint16_t a,uint8_t value){
         int x=room&15,y=room>>4;
         int special=OS_AGES?(group==0&&x<=2&&y>=7&&y<=9):(group==0&&(room==0x40||room==0xc9));
         if(dir==0)y--;if(dir==1)x++;if(dir==2)y++;if(dir==3)x--;
-        if(!special && x>=0&&x<world_width(group)&&y>=0&&y<world_height(group) && find(group,y*16+x))return 0;
+        Room *from=find(group,room),*dest=x>=0&&x<world_width(group)&&y>=0&&y<world_height(group)?find(group,y*16+x):NULL;
+        if(!special && from && dest && (!local_scene(from)||joined(from,dest,dir)))return 0;
     }
     if(!ordinary(c))return value;
     if(a==OS_wScreenTransitionBoundaryX)return 159;
@@ -467,7 +591,14 @@ static uint8_t read_override(GBContext *c,uint16_t a,uint8_t value){
 }
 static uint8_t immediate(GBContext *c,uint8_t bank,uint16_t pc,uint8_t value){
     if(c==main_ctx && !simulating && w.live && ordinary(c) && bank==1 && value==5 &&
-        pc>=OS_screenTransitionState2 && pc<OS_screenTransitionState2_transitionUp)return 0;
+        pc>=OS_screenTransitionState2 && pc<OS_screenTransitionState2_transitionUp){
+        Room *from=find(get(c,OS_wActiveGroup),get(c,OS_wActiveRoom));
+        if(from && !local_scene(from))return 0;
+        if(from)for(unsigned dir=0;dir<4;dir++){
+            int nr=neighbor(from->room,dir);
+            if(nr>=0 && joined(from,find(from->group,nr),dir))return 0;
+        }
+    }
     return value;
 }
 void oracle_world_init(GBContext *c){
@@ -490,6 +621,13 @@ void oracle_world_step(GBContext *c){
         return;
     }
     int group=get(c,OS_wActiveGroup),room=get(c,OS_wActiveRoom),modifier=get(c,OS_wRoomStateModifier);
+    if(room_ready(c) && (get(c,OS_wTextIsActive)||get(c,OS_wDisabledObjects))){
+        /* Native dialogue can animate its speaker while Link and neighbors
+         * are frozen. Keep the primary actors/camera current, including a
+         * fairy that becomes visible on the same frame she opens her text. */
+        Room *active=slot(group,room);capture(active,c);
+        w.group=group;w.room=room;w.modifier=modifier;w.live=1;return;
+    }
     if(!supported(c)){
         if(room_ready(c) && group<8){
             Room *active=slot(group,room);capture(active,c);
@@ -498,8 +636,14 @@ void oracle_world_step(GBContext *c){
         return;
     }
     if(!ordinary(c) && !(w.live && get(c,OS_wScrollMode)==4 && get(c,OS_wScreenTransitionState)==3))return;
-    if(group!=w.group || (!OS_AGES && modifier!=w.modifier && room==w.room)){
-        reset(c);w.group=group;w.modifier=modifier;w.room=room;
+    Room *prior=find(group,room);
+    if(!OS_AGES && prior && prior->modifier!=modifier){
+        for(int i=0;i<CACHE;i++)if(w.rooms[i].group==group)w.rooms[i].valid=0;
+    }
+    if(group!=w.group){
+        /* A door changes the active owner, not the identity of every prepared
+         * room. Retain independent groups across portal round trips. */
+        w.group=group;w.modifier=modifier;w.room=room;
     }
     /* The original hazard/ledge/direction checks authorize the crossing. */
     if(w.live && get(c,OS_wScrollMode)==4 && get(c,OS_wScreenTransitionState)==3 &&
@@ -510,7 +654,8 @@ void oracle_world_step(GBContext *c){
         int special=OS_AGES?(group==0&&x>=0&&x<=2&&y>=7&&y<=9):(group==0&&(room==0x40||room==0xc9));
         if(!special && nx>=0&&nx<world_width(group)&&ny>=0&&ny<world_height(group)){
             Room *dest=find(group,ny*16+nx);
-            if(dest){
+            Room *from=find(group,room);
+            if(dest && from && (!local_scene(from)||joined(from,dest,direction))){
                 Room *old=slot(group,room);capture(old,c);
                 if(enter(c,dest,direction))w.handoffs++;
                 group=get(c,OS_wActiveGroup);room=get(c,OS_wActiveRoom);
@@ -529,6 +674,7 @@ void oracle_world_step(GBContext *c){
         for(unsigned i=0;i<CACHE;i++)if(w.rooms[i].group!=group || w.rooms[i].room!=room)w.rooms[i].valid=0;
     progress_hash=progress;
     Room *active=slot(group,room);capture(active,c);
+    if(local_scene(active)){prepare_indoor(active);return;}
     int cx,cy;camera(c,gb_custom_width,&cx,&cy);
     int radius=(gb_custom_width+319)/320+1;
     for(int dy=-1;dy<=1;dy++)for(int dx=-radius;dx<=radius;dx++){
@@ -550,8 +696,9 @@ int oracle_world_debug(const char *cmd,int id,const char *json){
     }
     if(!strcmp(cmd,"oracle_view")){
         char flag[16];if(gb_debug_json_get(json,"sprites",flag,sizeof flag))sprites_enabled=atoi(flag)!=0;
-        gb_debug_server_send_fmt("{\"id\":%d,\"ok\":true,\"presentation\":\"%s\",\"width\":%d,\"room_width\":%u,\"room_height\":%u,\"drawn_link\":%u,\"camera_x\":%d,\"camera_y\":%d,\"scene_group\":%d,\"scene_room\":%d}",
-            id,presentation,gb_custom_width,get(main_ctx,OS_wRoomWidth)*8,get(main_ctx,OS_wRoomHeight)*8,drawn_link,view_camera_x,view_camera_y,w.group,w.room);return 1;
+        if(gb_debug_json_get(json,"hud",flag,sizeof flag))hud_enabled=atoi(flag)!=0;
+        gb_debug_server_send_fmt("{\"id\":%d,\"ok\":true,\"presentation\":\"%s\",\"width\":%d,\"room_width\":%u,\"room_height\":%u,\"drawn_link\":%u,\"camera_x\":%d,\"camera_y\":%d,\"scene_group\":%d,\"scene_room\":%d,\"interior_rooms\":%u,\"scene_width\":%u,\"hud_overlays\":%u}",
+            id,presentation,gb_custom_width,get(main_ctx,OS_wRoomWidth)*8,get(main_ctx,OS_wRoomHeight)*8,drawn_link,view_camera_x,view_camera_y,w.group,w.room,interior_rooms,scene_width,drawn_hud);return 1;
     }
     if(strcmp(cmd,"oracle_world"))return 0;
     char value[32];

@@ -139,7 +139,22 @@ class Session:
         return self.symbols[name] if isinstance(name, str) else name
 
     def poke(self, name, value):
-        return self.call('write_ram', addr=f'{self.address(name):04x}', hex=bytes(value if isinstance(value, (list, bytes)) else [value]).hex())
+        address=self.address(name)
+        request=dict(cmd='write_ram',addr=f'{address:04x}',hex=bytes(value if isinstance(value, (list, bytes)) else [value]).hex())
+        if 0xd000<=address<0xe000:
+            # Symbols refer to physical WRAM bank 1, while write_ram uses the
+            # guest's live SVBK mapping. Pause before temporarily selecting it
+            # so no guest instruction can run with our temporary bank.
+            paused=self.call('run_status')['paused']
+            if not paused:self.call('pause')
+            bank=self.peek(0xff70)[0]
+            try:
+                reply=self.batch([dict(cmd='write_ram',addr='ff70',hex='01'),request,
+                                 dict(cmd='write_ram',addr='ff70',hex=f'{bank:02x}')])[1]
+            finally:
+                if not paused:self.call('continue')
+            return reply
+        return self.batch([request])[0]
 
     def peek(self, name, size=1):
         r = self.call('peek', addr=f'{self.address(name):04x}', len=size, wram_bank=1)

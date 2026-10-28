@@ -44,7 +44,10 @@ The compositor uses original tile, palette and sprite data, with the HUD centere
 at its native readable size. Fit follows the current window aspect; fixed 16:9,
 21:9 and 32:9 choices are available under Mods. Menus keep a full-width panel with readable native controls and extended borders.
 Interiors render their full horizontal room layout (160 or 240 physical pixels),
-with black void beyond the actual room boundaries. Additional interior actors are
+with black void beyond the actual room boundaries. Small rooms with matching
+walkable edge cells form a connected building; native door collision masks do
+not join unrelated rooms. Connected interiors use the same native seam handoff
+and continuous camera as outdoors. The two-part Ages village house spans 320 pixels. Additional interior actors are
 visible beyond the native 160-pixel camera. Vertical scrolling remains native.
 Entrances and exits retain the last complete wide scene while the original loader
 switches room identity and assets, during its source-defined loading state. Save/quit releases cached gameplay
@@ -64,7 +67,7 @@ new neighboring rooms or committing an original room-entry transition.
 
 ## Playtest and diagnostics
 
-The prepared build contains `Play.cmd` / `Play.ps1`, five current-build locations, including the village house,
+The prepared build contains `Play.cmd` / `Play.ps1`, six current-build locations, including the connected house/fairy fountain,
 a local Pass/Fail/Deferred notebook, infinite-health/weak-enemy controls and normal
 window/audio defaults. These fixtures bypass opening-story control locks and grant
 a sword/shield; they are independent of user saves and do not prove story progress.
@@ -82,7 +85,7 @@ Use `GBRECOMP_DEBUG_PORT` and isolated `GBRECOMP_STATE_DIR` per instance.
 
 Reproducible tools in `tools/`: `qualify_handoff.py`, `qualify_world_areas.py`,
 `qualify_world_portal.py`, `qualify_world_state.py`, `qualify_corners.py`, `qualify_menu_return.py`,
-`measure_world.py`,
+`qualify_owner_followup.py`, `measure_portals.py`, `measure_world.py`,
 `generate_encounters.py`, `qualify_encounters.py`, `prepare_playtest.py`.
 Each uses TCP input/observations/screenshots and records results in its explicit
 `--out` directory. Automated runs are muted; owner playtests use normal audio.
@@ -92,3 +95,13 @@ Central tracking: `beads-erwo.6.1` (native/boss audit),
 `beads-erwo.6.2` (seamless), `beads-erwo.1.16` (framework),
 related to optimization campaign `beads-2wy8.1`. Evidence and frozen A/B binaries
 are retained outside delivery folders under `G:/Temp/Codex/oracles-20261027`.
+
+Era/season interaction e0 is drawn once at the centered HUD anchor, using its
+original native animation. Dialogue retains live primary speaker/camera updates
+and plain black side margins. Prepared outdoor groups survive door round trips;
+real quest/season changes still invalidate affected room state.
+
+The tracked `scripts/Play.ps1` is the portable playtest selector. `-InitialCase`
+selects a prepared setup; `-ResumeState` restores a private current-build checkpoint
+without adding it to the public fixture list or release archive. After owner-reported
+fixes, the agent closes and reopens both games for the owner, with normal audio.
