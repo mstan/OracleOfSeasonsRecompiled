@@ -12,6 +12,8 @@ cases=([(0,0x56,'Present village: doors and menus'),(0,0x88,'Present field: bord
         (1,0x56,'Past village: doors and borders'),(1,0x88,'Past field: borders')] if ages else
        [(0,0x88,'Horon village: doors and menus'),(0,0x56,'Holodrum field: borders'),
         (1,0x22,'Subrosia north: borders'),(1,0x57,'Subrosia south: borders')])
+cases.append((2 if ages else 3, 0x0e if ages else 0x80,
+              'East-side house: viewport, menu and exit'))
 result=[]
 with Session(a.game,a.exe,a.out,strict=True,benchmark=True) as s:
     for index,(group,room,name) in enumerate(cases):

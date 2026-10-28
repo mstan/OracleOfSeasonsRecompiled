@@ -382,7 +382,8 @@ static void scene_fade(GBContext *c,const Room *active,uint32_t *out,int width){
 static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
     presentation="native";drawn_link=0;
     if(c!=main_ctx || native_view || !enabled ||
-        (get(c,OS_wThreadStateBuffer+14)!=2 && !w.live))return 0;
+        (get(c,OS_wThreadStateBuffer+14)!=2 &&
+         (get(c,OS_wThreadStateBuffer+14)!=1 || !w.live)))return 0;
     if(get(c,OS_wOpenedMenuType)){
         presentation="menu";panel(out,width,native,16,144);hud(out,width,native);return 1;
     }
@@ -475,6 +476,14 @@ void oracle_world_init(GBContext *c){
 void oracle_world_step(GBContext *c){
     if(c!=main_ctx || simulating || !enabled)return;
     w.frame++;
+    unsigned game=get(c,OS_wThreadStateBuffer+14);
+    if(game!=2){
+        /* Source runGameLogic: state 1 is loadingRoom, so retain its complete
+         * scene. State 0 initializes a new session; save/quit returns there
+         * too. Those paths must relinquish cached gameplay to native UI. */
+        if(game!=1)reset(c);
+        return;
+    }
     int group=get(c,OS_wActiveGroup),room=get(c,OS_wActiveRoom),modifier=get(c,OS_wRoomStateModifier);
     if(!supported(c)){
         if(room_ready(c) && group<8){

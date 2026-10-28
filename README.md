@@ -47,7 +47,8 @@ Interiors render their full horizontal room layout (160 or 240 physical pixels),
 with room walls continuing into unused side space. Additional interior actors are
 visible beyond the native 160-pixel camera. Vertical scrolling remains native.
 Entrances and exits retain the last complete wide scene while the original loader
-switches room identity and assets, including its temporary cleared state. Dialog
+switches room identity and assets, during its source-defined loading state. Save/quit releases cached gameplay
+so the native title and file menus remain visible. Dialog
 and palette fades retain the wide canvas. Neighbors freeze during modal states;
 nongeographic maze transitions keep their original gameplay logic. Native save data is separate from disposable states;
 room caches participate in current-build save/load and rewind.
@@ -63,7 +64,7 @@ new neighboring rooms or committing an original room-entry transition.
 
 ## Playtest and diagnostics
 
-The prepared build contains `Play.cmd` / `Play.ps1`, four current-build locations,
+The prepared build contains `Play.cmd` / `Play.ps1`, five current-build locations, including the village house,
 a local Pass/Fail/Deferred notebook, infinite-health/weak-enemy controls and normal
 window/audio defaults. These fixtures bypass opening-story control locks and grant
 a sword/shield; they are independent of user saves and do not prove story progress.
@@ -80,7 +81,8 @@ background-only comparison for paused pixel checks.
 Use `GBRECOMP_DEBUG_PORT` and isolated `GBRECOMP_STATE_DIR` per instance.
 
 Reproducible tools in `tools/`: `qualify_handoff.py`, `qualify_world_areas.py`,
-`qualify_world_portal.py`, `qualify_world_state.py`, `qualify_corners.py`, `measure_world.py`,
+`qualify_world_portal.py`, `qualify_world_state.py`, `qualify_corners.py`, `qualify_menu_return.py`,
+`measure_world.py`,
 `generate_encounters.py`, `qualify_encounters.py`, `prepare_playtest.py`.
 Each uses TCP input/observations/screenshots and records results in its explicit
 `--out` directory. Automated runs are muted; owner playtests use normal audio.
