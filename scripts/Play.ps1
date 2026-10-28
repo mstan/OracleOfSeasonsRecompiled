@@ -76,7 +76,7 @@ $pause.Add_Click({try{$null=Call-Game 'pause';$status.Text='Paused.'}catch{$stat
 $cheats.Add_CheckedChanged({if($script:connection){$null=Call-Game 'oracle_cheats' @{invulnerable=[int]$cheats.Checked;weak_enemies=[int]$cheats.Checked}}})
 $startGame={
     try {
-        $profile=Join-Path $root 'profile'
+        $profile=Join-Path $root $(if($SmokeTest){'profile-qa'}else{'profile'})
         $null=New-Item -ItemType Directory -Path $profile -ErrorAction SilentlyContinue
         $prefs=Join-Path $profile 'runtime_prefs.ini'
         if(!(Test-Path -LiteralPath $prefs)) {[IO.File]::WriteAllText($prefs,"video.fullscreen=0`naudio.volume_percent=100`n")}
@@ -121,7 +121,7 @@ if($SmokeTest){
             $select.SelectedIndex=$index;Load-Case
             $world=Call-Game 'oracle_world'
             if(!$world.enabled -or !$world.live -or $world.width -ne 256 -or $world.failures){throw 'Seamless Fit did not start cleanly.'}
-            $null=Call-Game 'screenshot' @{path=(Join-Path $root ('profile/launcher-smoke-'+$index+'.png'));recompose=1}
+            $null=Call-Game 'screenshot' @{path=(Join-Path $root ('profile-qa/launcher-smoke-'+$index+'.png'));recompose=1}
             $world | ConvertTo-Json -Compress
         }
     } finally {

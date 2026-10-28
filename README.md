@@ -36,13 +36,20 @@ audio and native saves. Crossing an ordinary geographic border runs the original
 primary room-entry logic without presenting its scrolling frames, then adopts
 the live neighboring actors. This retains music and story-entry side effects.
 Player item objects travel with the player; their attacks must not be duplicated
-at unchanged coordinates in speculative neighbors.
+at unchanged coordinates in speculative neighbors. Link is rendered once from
+his current native object and original ROM metasprite, with no room-edge clipping;
+neighbors never own his sprite or its old fragments.
 
 The compositor uses original tile, palette and sprite data, with the HUD centered
 at its native readable size. Fit follows the current window aspect; fixed 16:9,
-21:9 and 32:9 choices are available under Mods. Menus, dialog, interior warps,
-cutscenes and nongeographic maze transitions use native presentation. Neighbors
-freeze during modal states. Native save data is separate from disposable states;
+21:9 and 32:9 choices are available under Mods. Menus keep a full-width panel with readable native controls and extended borders.
+Interiors render their full horizontal room layout (160 or 240 physical pixels),
+with room walls continuing into unused side space. Additional interior actors are
+visible beyond the native 160-pixel camera. Vertical scrolling remains native.
+Entrances and exits retain the last complete wide scene while the original loader
+switches room identity and assets, including its temporary cleared state. Dialog
+and palette fades retain the wide canvas. Neighbors freeze during modal states;
+nongeographic maze transitions keep their original gameplay logic. Native save data is separate from disposable states;
 room caches participate in current-build save/load and rewind.
 
 The sampled handoff gate passed actual border crossings, menu open/freeze/close,
@@ -66,12 +73,14 @@ Enter is Start, Right Shift is Select, Esc opens settings, F5/F8 save/load.
 The normal TCP debug server supports native warp requests (`oracle_teleport`),
 player positioning, enemy inspection/damage, game/modal state and world state.
 `oracle_world` reports private-neighbor fallback counts as well as rooms/ticks/
-handoffs/failures. `oracle_world_hash` covers serialized room state.
+handoffs/failures. `oracle_world_hash` covers serialized room state. `oracle_view` reports the
+presentation, native room dimensions and wide camera; `sprites=0` provides a
+background-only comparison for paused pixel checks.
 `window_size` exercises Fit without moving or activating the desktop window.
 Use `GBRECOMP_DEBUG_PORT` and isolated `GBRECOMP_STATE_DIR` per instance.
 
 Reproducible tools in `tools/`: `qualify_handoff.py`, `qualify_world_areas.py`,
-`qualify_world_portal.py`, `qualify_world_state.py`, `measure_world.py`,
+`qualify_world_portal.py`, `qualify_world_state.py`, `qualify_corners.py`, `measure_world.py`,
 `generate_encounters.py`, `qualify_encounters.py`, `prepare_playtest.py`.
 Each uses TCP input/observations/screenshots and records results in its explicit
 `--out` directory. Automated runs are muted; owner playtests use normal audio.

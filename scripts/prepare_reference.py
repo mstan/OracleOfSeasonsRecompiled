@@ -66,7 +66,9 @@ def main():
              'wEnemyIDToLoadExtraGfx', 'wInteractionIDToLoadExtraGfx', 'wChangedTileQueueHead',
              'wChangedTileQueueTail', 'wAnimationQueueHead', 'wAnimationQueueTail', 'wMinimapGroup',
              'wMinimapRoom', 'wGroup0RoomFlags', 'wGroup1RoomFlags', 'wMenuDisabled',
-             'wDisableLinkCollisionsAndMenu', 'wLinkDeathTrigger', 'wActiveMusic', 'wActiveMusic2']
+             'wDisableLinkCollisionsAndMenu', 'wLinkDeathTrigger', 'wActiveMusic', 'wActiveMusic2',
+             'hCameraX', 'hCameraY', 'w1Link.visible', 'w1Link.zh', 'w1Link.oamFlags',
+             'w1Link.oamTileIndexBase', 'w1Link.oamDataAddress', 'BASE_OAM_DATA_BANK']
     header = ['#pragma once', '#define OS_AGES ' + str(int(lock['game'] == 'ages'))]
     for name in names:
         header.append(f'#define OS_{name.replace(".", "_").replace("@", "_")} 0x{metadata["labels"].get(name, {}).get("addr", metadata["definitions"].get(name, -1)):04x}')
