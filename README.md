@@ -96,10 +96,19 @@ Central tracking: `beads-erwo.6.1` (native/boss audit),
 related to optimization campaign `beads-2wy8.1`. Evidence and frozen A/B binaries
 are retained outside delivery folders under `G:/Temp/Codex/oracles-20261027`.
 
-Era/season interaction e0 is drawn once at the centered HUD anchor, using its
-original native animation. Dialogue retains live primary speaker/camera updates
+Era/season interaction e0 is drawn once near the top-right, eight pixels from the
+viewport's right edge. Its native lifetime and variant remain, with a fixed screen position through
+camera movement and Fit resizing. Dialogue retains live primary speaker/camera updates
 and plain black side margins. Prepared outdoor groups survive door round trips;
 real quest/season changes still invalidate affected room state.
+
+Doorways present the native blank/reveal transition across the full Fit viewport.
+The destination becomes visible while the native columns open, rather than holding
+the old scene until control returns. Palette fades use the source RGB555 component
+offsets and separate background/sprite palette masks. `qualify_transitions.py`
+checks real door entry/exit at two widths, snapshots during the reveal, native
+fade-out/fade-in and every step's host time. Native loader requests are recorded as
+prerequisite bypasses; these checks do not prove story or boss completion.
 
 The tracked `scripts/Play.ps1` is the portable playtest selector. `-InitialCase`
 selects a prepared setup; `-ResumeState` restores a private current-build checkpoint

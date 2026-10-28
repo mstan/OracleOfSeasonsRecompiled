@@ -63,6 +63,10 @@ static int room_ready(GBContext *c){
         (get(c,OS_wRoomWidth)==20 || get(c,OS_wRoomWidth)==30) &&
         (get(c,OS_wRoomHeight)==16 || get(c,OS_wRoomHeight)==22);
 }
+static int room_opening(GBContext *c){
+    return get(c,OS_wThreadStateBuffer+14)==2 && !get(c,OS_wOpenedMenuType) &&
+        get(c,OS_wScrollMode)==2 && get(c,OS_wScreenTransitionState)<=1;
+}
 static Room *find(unsigned group,unsigned room){
     for(unsigned i=0;i<CACHE;i++)if(w.rooms[i].valid==1 && w.rooms[i].group==group && w.rooms[i].room==room)return &w.rooms[i];
     return NULL;
@@ -234,7 +238,7 @@ static int component(const Room *active,uint8_t *members,int *bounds){
     }
     return count;
 }
-static void prepare_indoor(Room *active){
+static void prepare_indoor(Room *active,int running){
     Room *queue[CACHE];uint8_t seen[CACHE]={0};int count=1;
     queue[0]=active;seen[active-w.rooms]=1;
     for(int i=0;i<count;i++)for(unsigned d=0;d<4;d++){
@@ -245,7 +249,7 @@ static void prepare_indoor(Room *active){
         if(!joined(from,r,d)||seen[r-w.rooms])continue;
         seen[r-w.rooms]=1;if(count<CACHE)queue[count++]=r;
     }
-    for(int i=1;i<count;i++)if(queue[i]->age!=w.frame)tick(queue[i]);
+    if(running)for(int i=1;i<count;i++)if(queue[i]->age!=w.frame)tick(queue[i]);
 }
 static uint8_t released_keys(GBContext *c){(void)c;return 0xff;}
 static int enter(GBContext *c,Room *dest,unsigned direction){
@@ -312,9 +316,19 @@ static bool state_valid(GBContext *c,const void *data,size_t n){
 static void state_restore(GBContext *c,const void *data,size_t n){if(c==main_ctx && n==sizeof w)memcpy(&w,data,n);}
 static const GBSnapshotExtension extension={"oracle-world",1,state_size,state_save,state_valid,state_restore};
 
-static uint32_t color(const uint8_t *p,unsigned index){
+static int fade_offset,fade_bg,fade_obj;
+static uint32_t color(const Room *r,unsigned index,int obj){
+    const uint8_t *p=obj?r->obj:r->bg;
+    int offset=0;
+    if(((obj?fade_obj:fade_bg)>>(index/4))&1){
+        /* Source wram.s: bank-two DE80/DEC0 are each room's unfaded
+         * palettes. Do not fade an already-fading hardware snapshot twice. */
+        p=r->ram+0x2e80+(obj?64:0);offset=fade_offset;
+    }
     unsigned c=p[index*2]|(p[index*2+1]<<8);
-    return 0xff000000u|((c&31)*255/31<<16)|(((c>>5)&31)*255/31<<8)|(((c>>10)&31)*255/31);
+    if(!offset)return 0xff000000u|((c&31)*255/31<<16)|(((c>>5)&31)*255/31<<8)|(((c>>10)&31)*255/31);
+    unsigned red=clamp((int)(c&31)+offset,0,31),green=clamp((int)((c>>5)&31)+offset,0,31),blue=clamp((int)((c>>10)&31)+offset,0,31);
+    return 0xff000000u|(red*255/31<<16)|(green*255/31<<8)|(blue*255/31);
 }
 static unsigned pixel(const Room *r,unsigned tile,unsigned attr,int x,int y,int obj){
     if(attr&0x20)x=7-x;if(attr&0x40)y=7-y;
@@ -362,7 +376,7 @@ static void terrain(const Room *r,uint32_t *out,int width,int x,int y,int lx,int
     unsigned sub=((ly&8)?2:0)+((lx&8)?1:0),map=0x3000+metatile*8;
     unsigned tile=r->ram[map+sub],attr=r->ram[map+4+sub];
     unsigned p=pixel(r,tile,attr,lx&7,ly&7,0),index=y*width+x;
-    out[index]=color(r->bg,(attr&7)*4+p);opaque[index]=(uint8_t)p;priority[index]=(attr>>7)&1;
+    out[index]=color(r,(attr&7)*4+p,0);opaque[index]=(uint8_t)p;priority[index]=(attr>>7)&1;
 }
 static void sprite(const Room *r,uint32_t *out,int width,int sx,int sy,unsigned tile,unsigned attr,const int *exclude){
     int height=(r->lcdc&4)?16:8;
@@ -374,7 +388,7 @@ static void sprite(const Room *r,uint32_t *out,int width,int sx,int sy,unsigned 
         if(exclude && x>=exclude[0]&&x<exclude[2]&&y>=exclude[1]&&y<exclude[3])continue;
         int py=(attr&0x40)?height-1-dy:dy;
         unsigned p=pixel(r,tile+py/8,attr&~0x40,dx,py&7,1),at=y*width+x;
-        if(p && !(opaque[at] && (priority[at] || (attr&0x80))))out[at]=color(r->obj,(attr&7)*4+p);
+        if(p && !(opaque[at] && (priority[at] || (attr&0x80))))out[at]=color(r,(attr&7)*4+p,1);
     }
 }
 static void room_sprites(const Room *r,uint32_t *out,int width,int ox,int oy){
@@ -435,6 +449,26 @@ static void object_sprite(const Room *r,unsigned object,uint32_t *out,int width,
     }
     if(object==0xd000)drawn_link++;
 }
+static int hud_overlay(const Room *r,unsigned object,uint32_t *out,int width){
+    unsigned base=object-0xc000;
+    if(!r->ram[base] || !(r->ram[base+0x1a]&0x80))return 0;
+    unsigned pointer=r->ram[base+0x1e]|(r->ram[base+0x1f]<<8);
+    size_t at=(OS_BASE_OAM_DATA_BANK+(pointer>>14))*0x4000u+(pointer&0x3fff);
+    if(at>=main_ctx->rom_size)return 0;
+    unsigned count=main_ctx->rom[at++];
+    if(!count || count>40 || at+count*4>main_ctx->rom_size)return 0;
+    int right=-256;
+    for(unsigned i=0;i<count;i++){
+        int edge=(int8_t)main_ctx->rom[at+i*4+1];
+        if(edge>right)right=edge;
+    }
+    /* Keep the native lifetime/variant, but replace its horizontal slide
+     * with a fixed eight-pixel inset from the actual viewport's right edge. */
+    int x=r->ram[base+0x0d];
+    if(saved(r,OS_wRoomWidth)*8<240 && x>=240)x-=256;
+    object_sprite(r,object,out,width,width-8-right-x,16,NULL);
+    return 1;
+}
 static int local_scene(const Room *r){
     return r->group>=(OS_AGES?4:2) || saved(r,OS_wRoomIsLarge) || (saved(r,OS_wTilesetFlags)&0x3c);
 }
@@ -445,25 +479,16 @@ static void cached_camera(const Room *r,int width,int *cx,int *cy){
     *cx=width>=extent?(extent-width)/2:clamp(*cx,0,extent-width);
     *cy=clamp(*cy,0,world_height(r->group)*128-128);
 }
-static void scene_fade(GBContext *c,const Room *active,uint32_t *out,int width){
-    if(!get(c,OS_wPaletteThread_mode))return;
-    GBPPU *p=c->ppu;unsigned before=0,now=0;
-    for(unsigned i=0;i<32;i++){
-        unsigned a=active->bg[i*2]|(active->bg[i*2+1]<<8),b=p->bg_palette_ram[i*2]|(p->bg_palette_ram[i*2+1]<<8);
-        before+=(a&31)+((a>>5)&31)+((a>>10)&31);
-        now+=(b&31)+((b>>5)&31)+((b>>10)&31);
-    }
-    if(before==now)return;
-    for(int i=16*width;i<144*width;i++){
-        unsigned v=out[i],red=(v>>16)&255,green=(v>>8)&255,blue=v&255;
-        if(now<before && before){red=red*now/before;green=green*now/before;blue=blue*now/before;}
-        else if(before<32*93){unsigned n=clamp(now-before,0,32*93-before),d=32*93-before;
-            red+=(255-red)*n/d;green+=(255-green)*n/d;blue+=(255-blue)*n/d;}
-        out[i]=0xff000000u|(red<<16)|(green<<8)|blue;
-    }
-}
 static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
     presentation="native";drawn_link=drawn_hud=interior_rooms=scene_width=0;
+    fade_offset=(int8_t)get(c,OS_wThreadStateBuffer+31);fade_bg=fade_obj=0;
+    unsigned mode=get(c,OS_wPaletteThread_mode);
+    if(mode && mode!=8){
+        /* Source paletteThread_calculateFadingPalettes adds a signed offset
+         * to each RGB555 component, saturating it separately. Palette source
+         * masks preserve selective fades; BG and OBJ need independent masks. */
+        fade_bg=c->hram[OS_hCameraY-2-0xff80];fade_obj=c->hram[OS_hCameraY-1-0xff80];
+    }
     if(c!=main_ctx || native_view || !enabled ||
         (get(c,OS_wThreadStateBuffer+14)!=2 &&
          (get(c,OS_wThreadStateBuffer+14)!=1 || !w.live)))return 0;
@@ -474,6 +499,13 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
      * Keep the last complete wide scene until the new room can be captured. */
     Room *active=w.live?find(w.group,w.room):NULL;
     if(!active){presentation="loading";panel(out,width,native,16,144);hud(out,width,native);return 1;}
+    if(get(c,OS_wThreadStateBuffer+14)==1 || (room_opening(c) && !mode &&
+        (get(c,OS_wScreenTransitionState)!=1 || get(c,OS_wScreenTransitionState+1)!=2 ||
+         active->group!=get(c,OS_wActiveGroup) || active->room!=get(c,OS_wActiveRoom)))){
+        presentation="curtain";
+        for(int i=0;i<width*144;i++)out[i]=native[0];
+        hud(out,width,native);return 1;
+    }
     int uniform=1;for(int i=1;i<160*144;i++)if(native[i]!=native[0]){uniform=0;break;}
     if(uniform){presentation="fade";for(int i=0;i<width*144;i++)out[i]=native[0];return 1;}
     memset(priority,0,width*144);memset(opaque,0,width*144);
@@ -539,7 +571,6 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
     }
     view_camera_x=cx;view_camera_y=cy;
     if(!room_ready(c) && !get(c,OS_wTextIsActive))presentation="transition";
-    scene_fade(c,active,out,width);
     if(joined_count>1){
         for(int y=16;y<144;y++)for(int x=0;x<width;x++){
             int wx=cx+x,wy=cy+y-16;
@@ -559,7 +590,7 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
     if(sprites_enabled && hud_enabled)for(int page=0;page<16;page++){
         unsigned a=0xd040+page*0x100;
         if(saved(active,a) && saved(active,a+1)==0xe0 && (saved(active,a+0x1a)&0x80)){
-            object_sprite(active,a,out,width,(width-160)/2,16,NULL);drawn_hud=1;break;
+            drawn_hud=hud_overlay(active,a,out,width);break;
         }
     }
     if(get(c,OS_wTextIsActive)){
@@ -570,6 +601,17 @@ static int render(GBContext *c,uint32_t *out,int width,const uint32_t *native){
             for(int x=0;x<width;x++)out[y*width+x]=0xff000000u;
             memcpy(out+y*width+(width-160)/2,native+y*160,160*sizeof *out);
         }
+    }
+    if(room_opening(c) && !mode){
+        /* Native screenTransitionState1 reveals alternating eight-pixel
+         * columns from the center. Scale that aperture across Fit's width,
+         * retaining the native frame count instead of holding the old scene. */
+        unsigned columns=get(c,OS_wScreenTransitionState+15);
+        int left=width/2-(int)(columns/2)*width/20;
+        int right=width/2+(int)((columns+1)/2)*width/20;
+        for(int y=16;y<144;y++)for(int x=0;x<width;x++)
+            if(x<left || x>=right)out[y*width+x]=native[0];
+        presentation="curtain";
     }
     return 1;
 }
@@ -601,6 +643,19 @@ static uint8_t immediate(GBContext *c,uint8_t bank,uint16_t pc,uint8_t value){
     }
     return value;
 }
+static void prepare_view(GBContext *c,Room *active,int running){
+    if(local_scene(active)){if(indoor_small(active))prepare_indoor(active,running);return;}
+    unsigned group=active->group,room=active->room;
+    int cx,cy;camera(c,gb_custom_width,&cx,&cy);
+    int radius=(gb_custom_width+319)/320+1;
+    for(int dy=-1;dy<=1;dy++)for(int dx=-radius;dx<=radius;dx++){
+        int x=(room&15)+dx,y=(room>>4)+dy;
+        if(x<0||x>=world_width(group)||y<0||y>=world_height(group)||(!dx&&!dy))continue;
+        Room *r=slot(group,y*16+x);
+        if(r->valid!=1){if(r->valid==2 && w.frame-r->age<600)continue;if(!initialize(r))continue;}
+        else if(running && x*160<cx+gb_custom_width && (x+1)*160>cx && y*128<cy+128 && (y+1)*128>cy)tick(r);
+    }
+}
 void oracle_world_init(GBContext *c){
     main_ctx=c;reset(c);
     const OracleModSettings *mods=oracle_mod_settings();enabled=mods->widescreen;
@@ -621,6 +676,16 @@ void oracle_world_step(GBContext *c){
         return;
     }
     int group=get(c,OS_wActiveGroup),room=get(c,OS_wActiveRoom),modifier=get(c,OS_wRoomStateModifier);
+    if(room_opening(c) && group<8 &&
+        (get(c,OS_wRoomWidth)==20 || get(c,OS_wRoomWidth)==30) &&
+        (get(c,OS_wRoomHeight)==16 || get(c,OS_wRoomHeight)==22)){
+        /* Layout and tile graphics are complete before the native VRAM-map
+         * curtain opens. Capture the destination now, not after all 32
+         * column updates, and keep neighboring actors frozen while opening. */
+        Room *active=slot(group,room);capture(active,c);
+        w.group=group;w.room=room;w.modifier=modifier;w.live=1;
+        prepare_view(c,active,0);return;
+    }
     if(room_ready(c) && (get(c,OS_wTextIsActive)||get(c,OS_wDisabledObjects))){
         /* Native dialogue can animate its speaker while Link and neighbors
          * are frozen. Keep the primary actors/camera current, including a
@@ -674,19 +739,7 @@ void oracle_world_step(GBContext *c){
         for(unsigned i=0;i<CACHE;i++)if(w.rooms[i].group!=group || w.rooms[i].room!=room)w.rooms[i].valid=0;
     progress_hash=progress;
     Room *active=slot(group,room);capture(active,c);
-    if(local_scene(active)){prepare_indoor(active);return;}
-    int cx,cy;camera(c,gb_custom_width,&cx,&cy);
-    int radius=(gb_custom_width+319)/320+1;
-    for(int dy=-1;dy<=1;dy++)for(int dx=-radius;dx<=radius;dx++){
-        int x=(room&15)+dx,y=(room>>4)+dy;
-        if(x<0||x>=world_width(group)||y<0||y>=world_height(group)||(!dx&&!dy))continue;
-        Room *r=slot(group,y*16+x);
-        if(r->valid!=1){if(r->valid==2 && w.frame-r->age<600)continue;if(!initialize(r))continue;}
-        /* Preload a guard ring for crossings, but spend native AI/PPU work on
-         * the rooms the camera actually exposes. Geometry and activity use
-         * the same world rectangle, including vertical seam slivers. */
-        else if(x*160<cx+gb_custom_width && (x+1)*160>cx && y*128<cy+128 && (y+1)*128>cy)tick(r);
-    }
+    prepare_view(c,active,1);
 }
 int oracle_world_debug(const char *cmd,int id,const char *json){
     if(!strcmp(cmd,"oracle_world_hash")){
