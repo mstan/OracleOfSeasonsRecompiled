@@ -1,23 +1,75 @@
-# The Legend of Zelda: Oracle of Seasons
+# The Legend of Zelda: Oracle of Seasons Recompiled
 
-This title uses the pinned [gbcllr engine](https://github.com/mstan/gbcllr) for its launcher, native execution, input, audio, saves, mods and packaging. The title repository contains identity and presentation data only.
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been fully tested from start to finish.
+>
+> Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
 
-## Build
+Explore Holodrum as Link and change the seasons to open new paths. See paths across room boundaries and follow the action as the camera scrolls from one area to the next.
 
-Clone with `git clone --recurse-submodules https://github.com/mstan/OracleOfSeasonsRecompiled.git`. Install Python 3.11 or later, CMake, Ninja, GCC or Clang and SDL2. On Windows use MinGW. Supply the original cartridge matching `games.json`:
+| Snow beside the water | Across the bridge | Choosing a save file |
+|:---:|:---:|:---:|
+| ![Snow beside the water](docs/screenshots/snow.png) | ![Across the bridge](docs/screenshots/bridge.png) | ![Choosing a save file](docs/screenshots/file.png) |
+
+## Features
+
+| Available | Feature | What it adds |
+|:---:|---|---|
+| ☑ | **Seamless rooms** | See adjacent outdoor areas as you walk between them. |
+| ☑ | **Adaptive widescreen** | **Fit to screen** follows your window. Use Mods to adjust the visibility of closed rooms. |
+| ☑ | **Display options** | Choose a palette, screen effect and frame border. |
+
+## Getting started
+
+Build from source with your own game image. Use Git, Python 3.11 or later, CMake 3.24+, Ninja, MinGW-w64 GCC, SDL2 and OpenGL development files on Windows. Keep the recursive checkout clean and on the default branch. Put your cartridge files outside the checkout.
+
+Clone with submodules, then replace the example paths with your own.
 
 ```sh
-python gbcllr/tools/title.py --manifest games.json --rom seasons=/owned/seasons.gbc --build-dir build --quality quick --jobs 8
+git clone --recurse-submodules https://github.com/mstan/OracleOfSeasonsRecompiled.git
+cd OracleOfSeasonsRecompiled
+python gbcllr/tools/title.py --manifest games.json --rom "seasons=../seasons.gbc" --build-dir ../build-seasons --quality optimized --jobs 8
 ```
 
-Run `build/gbcllr-run` (`.exe` on Windows), choose the original cartridge in the launcher, then Play. No cartridge, firmware, generated game code or private runtime is committed. HLE is the default. A quick build is for development; optimized packages are produced by the engine packager from qualified source.
+Open **gbcllr-run.exe** in the build folder, select your cartridge and choose **Play**. No boot ROM is required.
 
-## Play
+### Which ROM?
 
-Arrow keys move, Z is A, X is B, Enter is Start, and Right Shift is Select. Esc opens the shared menu. Hold Tab for 2x turbo; controls can be rebound. Older launcher control preferences start fresh. Palette, screen effect, frame border and the optional FPS counter are under Mods.
+Use the original Oracle of Seasons cartridge. Compare your file with the SHA-256 in [games.json](games.json) or the table in Build details and references.
 
-The existing native room-data and room-ownership services are selected in games.json. Adaptive widescreen defaults to Fit to screen; the Mods page also offers closed-room visibility. This source-only migration has not received a new gameplay qualification or player release.
+The launcher can bring in an older `Oracle_of_Seasons.sav` once, keeping the original and any current progress intact. Use **Import** to bring it back after clearing a save.
 
-The shared launcher adopts an old `Oracle_of_Seasons.sav` once, from the former save layout, without replacing an existing native save. Clear then starts fresh; Import can bring a save in again. Original saves remain untouched.
+## Controls
 
-Older releases and their build instructions refer to the previous implementation. This source revision does not claim new Linux, Steam Deck or multiplayer qualification.
+Move with the arrow keys. **Z / X** act as A / B and **Enter / Right Shift** as Start / Select. **Esc** opens settings and Mods. Hold **Tab** for double speed. You can rebind controls in the launcher.
+
+## Reporting problems
+
+[Open an issue](https://github.com/mstan/OracleOfSeasonsRecompiled/issues) with the commit you built, operating system, active mods and steps to reproduce the problem. Include where you were in the game, what you expected and what happened. Please leave game images and firmware out of attachments.
+
+<details>
+<summary>Build details and references</summary>
+
+| Cartridge | SHA-256 |
+|---|---|
+| The Legend of Zelda: Oracle of Seasons | `862a51368fb30539279d336b3fe193b43876d2cb15c87a36f5da517804ab3971` |
+
+Keep native saves in your cartridge profile. Save states are specific to the build that made them.
+
+</details>
+
+## License
+
+The [gbcllr engine](https://github.com/mstan/gbcllr) has its own license. Third-party components retain their own licenses. Game images and game data belong to their respective rights holders and are excluded from the source distribution.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
