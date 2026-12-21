@@ -2,7 +2,7 @@
   "format": 2,
   "id": "oracle-of-seasons",
   "name": "The Legend of Zelda: Oracle of Seasons",
-  "engine_revision": "452de40eb1686dc144a2b1293b65b30f819d5100",
+  "engine_revision": "e1a5e8ac0b570533f9c03a98daade3c45923e52a",
   "default": "seasons",
   "games": {
     "seasons": {
